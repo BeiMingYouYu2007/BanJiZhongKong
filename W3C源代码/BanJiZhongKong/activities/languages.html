@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>语文·英语（合卷）</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            #topbar {
+                width: auto;
+                height: 30px;
+                background: #c41e3a;
+            }
+
+            #topbar p {
+                margin: 0;
+                line-height: 30px;
+                margin-left: 5px;
+            }
+
+            #topbar p a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            #headimageoftitle {
+                width: auto;
+                height: 500px;
+                background: url(../sources/imag/headtitleimages/langtitle.png);
+                margin: auto;
+                background-size: auto 100%; /*背景图片实现填充；填充方式：上下铺满，左右居中，允许左右有相同的图片*/
+                /*此处代码的作用（代码行34）：背景大小：左右居中，自动调整；上下全部铺满*/
+                background-repeat: repeat-x; /*水平重复：左右填充*/
+                background-position: center center; /*水平+垂直居中*/
+            }
+
+            #headimageoftitle p {
+                margin: auto;
+                line-height: 500px;
+                margin-left: 200px;
+                color: #ffffff;
+                font-size: 50px;
+            }
+
+            /*页面目录导览*/
+            #contents {
+                width: auto;
+                height: 595px;
+                margin-top: -80px;
+                /*background-color: yellowgreen;*/
+            }
+
+            #contents .titl {
+                margin-top: 80px;
+                margin-left: 20px;
+                padding-top: 20px;
+            }
+            /*语文学科 按钮*/
+            #contents .yuwen {
+                width: auto;
+                height: 120px;
+                background: #bd776d;
+                border-radius: 3px;
+                box-shadow: 3px 3px;
+            }
+
+            #contents .yuwen h2 {
+                padding-top: 20px;
+                margin-left: 20px;
+            }
+
+            #contents .yuwen h2 a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            #contents .yuwen p {
+                margin-left: 20px;
+            }
+            /*英语学科 按钮*/
+            #contents .yingyu {
+                width: auto;
+                height: 120px;
+                background: #796984;
+                border-radius: 3px;
+                box-shadow: 3px 3px;
+            }
+
+            #contents .yingyu h2 {
+                padding-top: 20px;
+                margin-left: 20px;
+            }
+
+            #contents .yingyu h2 a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            #contents .yingyu p {
+                margin-left: 20px;
+            }
+
+            /*编制说明 文本*/
+            #contents .bianzhishuoming {
+                margin-left: 20px;
+            }
+            /*“河南对口升学历年考试真题”按钮*/
+            #contents .lnkszt {
+                width: auto;
+                height: 77.5px;
+                background: #38ece3;
+                border-radius: 3px;
+                box-shadow: 3px 3px;
+            }
+
+            #contents .lnkszt h2 {
+                padding-top: 20px;
+                margin-left: 20px;
+            }
+
+            #contents .lnkszt h2 a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            /*分值标示文本*/
+            #contents .shengming {
+                font-size: 20px;
+                margin-left: 20px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!--顶栏，用于控制交互页面返回到主界面-->
+        <div id="topbar">
+            <p><a href="javascript:window.history.back()">返回</a></p>
+        </div>
+
+        <div id="headimageoftitle">
+            <p>语文·英语（合卷）</p>
+        </div>
+
+        <!--页面目录导览-->
+        <div id="contents">
+            <h2 class="titl">按科目排列：</h2>
+            <!--语文学科 按钮-->
+            <div class="yuwen">
+                <h2><a href="javascript:window.alert('此界面尚待开发，敬请期待！\n因此用户交互界面尚未开发，致使您的软件使用体验不佳，给您带来不便，我们深表歉意！')">语文</a></h2>
+                <p>满分100分 考试重点速览：</p>
+            </div>
+            <!--英语学科 按钮-->
+            <div class="yingyu">
+                <h2><a href="javascript:window.alert('此界面尚待开发，敬请期待！\n因此用户交互界面尚未开发，致使您的软件使用体验不佳，给您带来不便，我们深表歉意！')">英语</a></h2>
+                <p>满分100分 考试重点速览：</p>
+            </div>
+            <!--编制说明-->
+            <p class="bianzhishuoming">*上述学科所引用的教材资源：语文学科采用高等教育出版社出版的中职教材；英语学科采用语文出版社出版的中职教材。</p>
+            <!--“河南对口升学历年考试真题”按钮-->
+            <div class="lnkszt">
+                <h2><a href="zhenti_yyhj.html">河南对口升学历年考试真题</a></h2>
+            </div>
+            <!--分值标示文本-->
+            <p class="shengming">本版块的总分值为200分，其中语文及英语两科各为100分，合卷考试。考试时间将于2027年3月20日上午09:00进行，时长2小时30分钟。</p>
+        </div>
+    </body>
+</html>

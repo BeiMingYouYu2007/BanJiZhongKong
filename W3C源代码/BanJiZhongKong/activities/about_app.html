@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>关于本软件</title>
+        <style>
+            /*清除内外边距，紧贴容器边缘*/
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            /*顶栏*/
+            #topbar {
+                width: auto;
+                height: 30px;
+                background: #2bcd97;
+            }
+
+            #topbar p {
+                margin: 0;
+                line-height: 30px;
+                margin-left: 5px;
+            }
+
+            #topbar p a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            /*呈现关于本软件的文本*/
+            #about_text {
+                margin-left: 15px;
+            }
+
+            #about_text a {
+                text-decoration: none;
+                color: #1e5fe9;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="topbar">
+            <!--顶栏，用于控制交互页面进行退出这一页面的操作-->
+            <p><a href="javascript:window.history.back()">返回</a></p>
+        </div>
+
+        <!--呈现关于本软件的文本-->
+        <p id="about_text">班级中控<br>版本：1.0.0<br>作者：北冥有鱼<br><br>本软件采用MIT协议（MIT License）进行分发；<br>协议原文详见<a href="legal_info.html">法律信息</a>页面或下方的GitHub仓库链接地址。<br><br>本软件项目的GitHub仓库地址：<a href="https://github.com/BeiMingYouYu2007/BanJiZhongKong">https://github.com/BeiMingYouYu2007/BanJiZhongKong</a><br><br>版权所有 ©2026 北冥有鱼（BeiMingYouYu）</p>
+    </body>
+</html>
