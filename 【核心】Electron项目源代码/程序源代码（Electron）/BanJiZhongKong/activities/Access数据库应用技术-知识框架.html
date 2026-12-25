@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Access 数据库应用技术 · 知识框架</title>
+<style>
+:root{
+  --primary:#1a5fb4;
+  --primary-light:#eaf2fc;
+  --accent:#c01c28;
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --text:#2d3436;
+  --muted:#6b7a8f;
+  --border:#dfe7ef;
+  --tag-bg:#fff3cd;
+  --tag-text:#8a6d00;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;}
+a{color:var(--primary);text-decoration:none;}
+.layout{display:flex;min-height:100vh;}
+/* ---------- 侧边栏 ---------- */
+.sidebar{width:300px;background:var(--card);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px 40px;flex-shrink:0;}
+.sidebar h1{font-size:17px;color:var(--primary);margin-bottom:4px;}
+.sidebar .sub{font-size:12px;color:var(--muted);margin-bottom:14px;}
+.search-box{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;margin-bottom:14px;outline:none;}
+.search-box:focus{border-color:var(--primary);}
+.toc .proj-toggle{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;color:var(--text);transition:background .15s;}
+.toc .proj-toggle:hover{background:var(--primary-light);}
+.toc .proj-toggle .arrow{transition:transform .2s;color:var(--muted);font-size:12px;}
+.toc .proj-toggle.open .arrow{transform:rotate(90deg);}
+.toc ul.task-list{list-style:none;margin:2px 0 8px 12px;display:none;border-left:2px solid var(--border);padding-left:8px;}
+.toc ul.task-list.open{display:block;}
+.toc ul.task-list a{display:block;padding:5px 8px;font-size:13px;color:var(--muted);border-radius:6px;}
+.toc ul.task-list a:hover{background:var(--primary-light);color:var(--primary);}
+.badge{display:inline-block;font-size:11px;background:var(--tag-bg);color:var(--tag-text);border-radius:10px;padding:1px 8px;margin-left:6px;font-weight:normal;}
+/* ---------- 主内容 ---------- */
+.main{flex:1;min-width:0;padding:30px 40px 80px;max-width:980px;margin:0 auto;}
+.hero{background:linear-gradient(135deg,#1a5fb4,#3d7fd9);color:#fff;border-radius:16px;padding:34px 36px;margin-bottom:26px;}
+.hero h2{font-size:26px;margin-bottom:10px;}
+.hero p{font-size:14px;opacity:.92;max-width:720px;}
+.hero .meta{margin-top:14px;font-size:13px;opacity:.85;}
+.summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:30px;}
+.summary-cards .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;}
+.summary-cards .card .num{font-size:26px;font-weight:700;color:var(--primary);}
+.summary-cards .card .label{font-size:13px;color:var(--muted);}
+section.project{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:26px;overflow:hidden;box-shadow:0 1px 3px rgba(20,40,80,.05);}
+.proj-head{padding:20px 26px;background:var(--primary-light);cursor:pointer;display:flex;align-items:center;justify-content:space-between;}
+.proj-head h3{font-size:19px;color:var(--primary);}
+.proj-head .pct{font-size:12px;background:#fff;color:var(--primary);border-radius:12px;padding:3px 12px;white-space:nowrap;}
+.proj-body{display:none;padding:8px 26px 24px;}
+.proj-body.open{display:block;}
+section.task{margin-top:18px;border-top:1px dashed var(--border);padding-top:14px;}
+section.task > h4{font-size:16px;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:8px;}
+section.task > h4::before{content:"▸";color:var(--primary);transition:transform .2s;}
+section.task.open > h4::before{transform:rotate(90deg);}
+section.task .task-body{display:none;margin-top:10px;}
+section.task.open .task-body{display:block;}
+h5.kp{font-size:14.5px;color:var(--primary);margin:16px 0 8px;padding-left:10px;border-left:4px solid var(--primary);}
+.zd{background:#fdf6ec;border:1px solid #f3e3c3;border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14px;}
+.zd b{color:#a26b00;}
+ul.klist{margin:6px 0 10px 20px;font-size:14px;}
+ul.klist li{margin-bottom:5px;}
+ol.steps{margin:6px 0 10px 22px;font-size:14px;}
+ol.steps li{margin-bottom:5px;}
+table.kt{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 16px;}
+table.kt th{background:var(--primary-light);color:var(--primary);padding:8px 10px;border:1px solid var(--border);text-align:left;}
+table.kt td{padding:7px 10px;border:1px solid var(--border);}
+table.kt tr:nth-child(even) td{background:#fafcfe;}
+.note{font-size:13px;color:var(--muted);background:#f4f7fa;border-radius:8px;padding:8px 12px;margin:8px 0;}
+.tip{font-size:13.5px;border-left:3px solid var(--accent);background:#fdf2f3;padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0;}
+.tip b{color:var(--accent);}
+code.k{background:#eef3f9;color:#0b4aa2;border-radius:5px;padding:1px 6px;font-family:Consolas,Menlo,monospace;font-size:13px;}
+pre.sql{background:#22303f;color:#dbe7f3;border-radius:10px;padding:14px 16px;font-size:13.5px;overflow-x:auto;margin:10px 0;line-height:1.6;}
+pre.sql .kw{color:#7fc7ff;font-weight:600;}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:10px 0;}
+.glossary .g{background:#f4f8fd;border-radius:10px;padding:10px 14px;font-size:13.5px;}
+.glossary .g b{color:var(--primary);}
+@media (max-width:860px){
+  .layout{flex-direction:column;}
+  .sidebar{position:relative;width:100%;height:auto;max-height:320px;}
+  .main{padding:20px 16px 60px;}
+}
+@media print{
+  .sidebar{display:none;}
+  .proj-body,.task-body,.task.open .task-body{display:block !important;}
+  section.project{break-inside:avoid-page;}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<!-- ============ 侧边导航 ============ -->
+<nav class="sidebar">
+  <h1>Access 数据库应用技术</h1>
+  <div class="sub">知识框架与核心内容 · 依据《精讲精析·计算机专业（专业课）》课程三整理</div>
+  <input class="search-box" id="searchBox" type="text" placeholder="🔍 搜索知识点，如：主键、交叉表…">
+  <div class="toc" id="toc">
+    <div class="proj-toggle" data-target="p1"><span>项目1 初识 Access 数据库</span><span class="arrow">▶</span></div>
+    <ul class="task-list">
+      <li><a href="#t11">1.1 认识数据库</a></li>
+      <li><a href="#t12">1.2 Access 的基本操作</a></li>
+      <li><a href="#t13">1.3 Access 的数据库对象</a></li>
+      <li><a href="#t14">1.4 数据库的设计</a></li>
+    </ul>
+    <div class="proj-toggle" data-target="p2"><span>项目2 创建数据库和表<span class="badge">约18%</span></span><span class="arrow">▶</span></div>
+    <ul class="task-list">
+      <li><a href="#t21">2.1 创建数据库</a></li>
+      <li><a href="#t22">2.2 创建数据库中的表</a></li>
+      <li><a href="#t23">2.3 对表进行编辑和修改</a></li>
+      <li><a href="#t24">2.4 对表记录进行操作</a></li>
+      <li><a href="#t25">2.5 设置并编辑表间关系</a></li>
+    </ul>
+    <div class="proj-toggle" data-target="p3"><span>项目3 查询的创建与应用<span class="badge">约45%</span></span><span class="arrow">▶</span></div>
+    <ul class="task-list">
+      <li><a href="#t31">3.1 查询的基本概念</a></li>
+      <li><a href="#t32">3.2 使用查询向导创建查询</a></li>
+      <li><a href="#t33">3.3 创建选择查询</a></li>
+      <li><a href="#t34">3.4 创建参数查询</a></li>
+      <li><a href="#t35">3.5 创建交叉表查询</a></li>
+      <li><a href="#t36">3.6 创建操作查询</a></li>
+      <li><a href="#t37">3.7 创建 SQL 查询</a></li>
+    </ul>
+    <div class="proj-toggle" data-target="p4"><span>项目4 窗体的创建与应用<span class="badge">约10%</span></span><span class="arrow">▶</span></div>
+    <ul class="task-list">
+      <li><a href="#t41">4.1 创建窗体的基本方法</a></li>
+      <li><a href="#t42">4.2 使用设计视图创建窗体</a></li>
+      <li><a href="#t43">4.3 对窗体进行编辑</a></li>
+      <li><a href="#t44">4.4 创建主/子窗体</a></li>
+      <li><a href="#t45">4.5 窗体的基本操作</a></li>
+    </ul>
+    <div class="proj-toggle" data-target="p5"><span>项目5 报表的创建与应用<span class="badge">约10%</span></span><span class="arrow">▶</span></div>
+    <ul class="task-list">
+      <li><a href="#t51">5.1 创建报表的基本方法</a></li>
+      <li><a href="#t52">5.2 使用报表设计创建报表</a></li>
+      <li><a href="#t53">5.3 报表的编辑及打印</a></li>
+      <li><a href="#t54">5.4 报表的操作及应用</a></li>
+      <li><a href="#t55">5.5 创建子报表</a></li>
+    </ul>
+    <div class="proj-toggle" data-target="p6"><span>项目6 宏的使用<span class="badge">约4%</span></span><span class="arrow">▶</span></div>
+    <ul class="task-list">
+      <li><a href="#t61">6.1 认识并创建宏</a></li>
+      <li><a href="#t62">6.2 创建宏组</a></li>
+      <li><a href="#t63">6.3 创建条件宏</a></li>
+      <li><a href="#t64">6.4 创建数据宏</a></li>
+    </ul>
+    <div class="proj-toggle" data-target="p7"><span>项目7 数据安全与数据交换<span class="badge">约4%</span></span><span class="arrow">▶</span></div>
+    <ul class="task-list">
+      <li><a href="#t71">7.1 数据库的压缩、修复</a></li>
+      <li><a href="#t72">7.2 数据库的安全设置</a></li>
+      <li><a href="#t73">7.3 数据的导入与导出</a></li>
+    </ul>
+    <div class="proj-toggle" data-target="p8"><span>项目8 “进销存管理系统”的实现<span class="badge">综合</span></span><span class="arrow">▶</span></div>
+    <ul class="task-list">
+      <li><a href="#t81">8.1 系统的分析与设计</a></li>
+      <li><a href="#t82">8.2 创建数据库及表</a></li>
+      <li><a href="#t83">8.3 创建查询</a></li>
+      <li><a href="#t84">8.4 创建窗体</a></li>
+      <li><a href="#t85">8.5 创建报表</a></li>
+      <li><a href="#t86">8.6 创建主窗体</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ 主内容 ============ -->
+<main class="main">
+  <div class="hero">
+    <h2>《Access 数据库应用技术》知识框架</h2>
+    <p>依据中职升学复习用书《精讲精析 · 计算机专业（专业课）》课程三「Access 数据库系统应用技术」整理，覆盖全书项目 1—8 的重难点、知识梳理与核心考点。全书按「项目 → 任务 → 知识点」三级组织，点击标题可展开/折叠对应内容。</p>
+    <div class="meta">适用：中职计算机专业升学复习（河南《计算机类专业考试大纲》） · 教材版本：Access 2013</div>
+  </div>
+
+  <div class="summary-cards">
+    <div class="card"><div class="num">8</div><div class="label">项目</div></div>
+    <div class="card"><div class="num">37</div><div class="label">任务</div></div>
+    <div class="card"><div class="num">6</div><div class="label">数据库对象</div></div>
+    <div class="card"><div class="num">5</div><div class="label">查询类型</div></div>
+    <div class="card"><div class="num">45%</div><div class="label">查询考点占比</div></div>
+  </div>
+
+  <!-- ================= 项目1 ================= -->
+  <section class="project" id="p1">
+    <div class="proj-head"><h3>项目 1 · 初识 Access 数据库</h3><span class="pct">高考真题占比 约 7%</span></div>
+    <div class="proj-body">
+      <div class="zd"><b>重点：</b>Access 的启动和退出、用户界面；关系的概念。<b>难点：</b>数据库及数据库基本对象的概念、功能和作用；关系的特点。</div>
+
+      <section class="task open" id="t11">
+        <h4>任务 1.1 认识数据库</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：数据库的基本概念</h5>
+          <div class="glossary">
+            <div class="g"><b>数据库（DB）</b><br>存储在计算机存储设备上的<b>有组织的、可共享的、结构化的</b>相关数据集合，是 DBMS 的主要管理对象。Access 中数据以二维表存储：一行=一条记录，一列=一个字段。</div>
+            <div class="g"><b>数据库管理系统（DBMS）</b><br>用户和数据库之间的桥梁（软件接口），负责数据库的建立、使用和维护，保证数据的完整性、安全性和一致性。常见：Access、SQL Server、Oracle、MySQL。</div>
+            <div class="g"><b>数据库系统（DBS）</b><br>由<b>数据库、DBMS、计算机硬件系统、数据库管理员、最终用户</b>组成的整体系统。</div>
+          </div>
+          <h5 class="kp">知识点 2：数据模型</h5>
+          <ul class="klist">
+            <li><b>层次模型</b>：以树型结构表示数据及其关系。</li>
+            <li><b>网状模型</b>：以网状型结构表示数据及其关系。</li>
+            <li><b>关系模型</b>：以<b>二维表</b>表示数据及其关系；Access 是基于关系模型的关系数据库管理系统。</li>
+          </ul>
+          <h5 class="kp">知识点 3：关系的相关概念</h5>
+          <table class="kt">
+            <tr><th>术语</th><th>含义</th><th>Access 中对应</th></tr>
+            <tr><td>关系</td><td>一个关系就是一个二维表</td><td>表</td></tr>
+            <tr><td>属性</td><td>关系中的每一列，不允许有相同属性名</td><td>字段</td></tr>
+            <tr><td>元组</td><td>关系中的每一行，不允许有完全相同的元组</td><td>记录</td></tr>
+            <tr><td>域</td><td>属性的取值范围</td><td>如"出生日期"只能为日期</td></tr>
+            <tr><td>键（关键字）</td><td>唯一标识元组的属性或属性集合；一个关系中可有多个关键字</td><td>主关键字（主键）</td></tr>
+          </table>
+          <h5 class="kp">知识点 4：关系的特点（5 条）</h5>
+          <ol class="steps">
+            <li>关系必须规范化，每个属性都是<b>不可分割</b>的数据单元（表中不能再包含表）；</li>
+            <li>不能出现相同的属性名（字段名）；</li>
+            <li>不允许有完全相同的元组（不能有重复记录）；</li>
+            <li>元组的顺序可以任意；</li>
+            <li>字段的顺序可以任意。</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="task" id="t12">
+        <h4>任务 1.2 Access 的基本操作</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：Access 的启动和退出</h5>
+          <ul class="klist">
+            <li><b>启动</b>：①"开始"菜单 → Microsoft Office 2013 → Access 2013；②双击桌面快捷方式。</li>
+            <li><b>退出</b>：①单击标题栏右侧"关闭"按钮；②双击标题栏左侧控制菜单图标；③按 <code class="k">Alt+F4</code>；④单击主窗口最右侧"关闭"按钮。（<span class="tip" style="display:inline-block;padding:2px 8px;">按 Esc 键<b>不能</b>退出 Access</span>）</li>
+          </ul>
+          <h5 class="kp">知识点 2：Access 的用户界面（7 个组成部分）</h5>
+          <table class="kt">
+            <tr><th>组成部分</th><th>功能要点</th></tr>
+            <tr><td>标题栏</td><td>显示当前打开的<b>数据库文件名</b></td></tr>
+            <tr><td>快速访问工具栏</td><td>可自定义，默认在标题栏左侧，可添加/删除工具按钮</td></tr>
+            <tr><td>功能区</td><td>带状区域，包含"文件""开始""创建"等选项卡</td></tr>
+            <tr><td>选项卡</td><td>"开始"（视图等 7 个选项组）、<b>"创建"（所有对象的创建入口）</b>、"外部数据"（内外数据交换）、"数据库工具"（管理后台）。未打开数据库对象时，命令按钮均为<b>灰色（禁用）</b></td></tr>
+            <tr><td>导航窗格</td><td>管理、组织当前数据库中<b>所有对象</b>，按类别分组；"百叶窗开/关"按钮可展开/折叠</td></tr>
+            <tr><td>工作区</td><td>导航窗格右侧的空白区域，显示所有操作及其结果；窗口可重叠或选项卡式显示</td></tr>
+            <tr><td>状态栏</td><td>左侧显示当前操作状态与视图状态，右侧显示<b>视图切换按钮</b></td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="task" id="t13">
+        <h4>任务 1.3 Access 的数据库对象（6 种）</h4>
+        <div class="task-body">
+          <div class="note">数据库是"容器"，数据库对象是容器内的数据及对数据的操作和管理。一个数据库可包含一个或若干个数据库对象。</div>
+          <table class="kt">
+            <tr><th>对象</th><th>核心作用</th></tr>
+            <tr><td><b>表</b></td><td>Access 的<b>核心和基础</b>，存储数据信息，其他对象的操作都在表基础上进行；表之间可建立一对一、一对多、多对多关系</td></tr>
+            <tr><td><b>查询</b></td><td>按条件从表中检索数据，可查看、分析、更改数据；是窗体、报表等对象的<b>数据来源</b></td></tr>
+            <tr><td><b>窗体</b></td><td>数据库和用户之间的<b>主要接口</b>，设计显示、输入或修改数据的用户界面；数据源可以是表或查询</td></tr>
+            <tr><td><b>报表</b></td><td>分析和<b>打印</b>数据，可分类、汇总、计算；数据来源是一个或多个表或查询</td></tr>
+            <tr><td><b>宏</b></td><td>一个或多个<b>操作命令的集合</b>，一次性自动执行多个命令；不直接处理数据，是<b>组织其他对象</b>的工具</td></tr>
+            <tr><td><b>模块</b></td><td>进行 <b>VBA</b> 程序设计的对象，实现宏无法完成的复杂功能</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="task" id="t14">
+        <h4>任务 1.4 数据库的设计</h4>
+        <div class="task-body">
+          <div class="note"><b>前期准备：</b>需求分析——与用户沟通，了解工作流程及原始数据，明确项目需求与目标。</div>
+          <ol class="steps">
+            <li><b>规划数据库中的表</b>：避免表中重复信息；每条信息只保存在一个表中；每个表包含同一主题的信息（如客户信息与订单信息分离）。</li>
+            <li><b>确定表中需要的字段</b>：包含所需全部信息；字段直接关联表主题；<b>不包含计算结果</b>；尽可能以最小的逻辑单位存储数据。</li>
+            <li><b>确定表的主键</b>：主键唯一标识表中一条记录的字段或字段组合，<b>值不可重复、不可为空（NULL）</b>。</li>
+            <li><b>确定表关系</b>：基于主键建立表间联系；待数据输入完毕再设置。</li>
+            <li><b>优化设计</b>：输入模拟数据测试表关系与查询功能；创建窗体和报表验证效果；排除重复数据、调整数据类型与字段大小；确认后录入正式数据。</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 项目2 ================= -->
+  <section class="project" id="p2">
+    <div class="proj-head"><h3>项目 2 · 创建数据库和表</h3><span class="pct">高考真题占比 约 18%</span></div>
+    <div class="proj-body">
+      <div class="zd"><b>重点：</b>表的设计和创建方法；创建数据库的方法。<b>难点：</b>表间关系的建立和维护；表间关系的相关概念。</div>
+
+      <section class="task open" id="t21">
+        <h4>任务 2.1 创建数据库</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：创建数据库的两种方法</h5>
+          <ul class="klist">
+            <li><b>新建空白数据库</b>：文件 → 新建 → "空白桌面数据库" → 输入文件名、选择保存位置 → 创建。灵活性最大，可从零构建各种对象。</li>
+            <li><b>使用模板创建</b>：文件 → 新建 → 选择模板 → 输入名称和位置 → 创建。模板已含常用表、字段和关系，省时但常需修改。</li>
+          </ul>
+          <div class="tip"><b>要点：</b>Access 2013 创建的数据库文件扩展名为 <code class="k">.accdb</code>。</div>
+          <h5 class="kp">知识点 2：数据库的打开和关闭</h5>
+          <ul class="klist">
+            <li><b>打开方式（3 种）</b>：①双击数据库文件；②在最近使用的文档中打开；③快速访问工具栏"打开"按钮或"文件"→"打开"。</li>
+            <li><b>打开数据库文件的 3 种方式</b>：<b>只读</b>（只能浏览不能编辑）、<b>独占</b>（网络状态下其他用户不能打开）、<b>独占只读</b>（不能编辑也不能被其他用户打开）。</li>
+            <li><b>关闭数据库</b>：单击数据库窗口右上角"关闭"按钮；或"文件"→"关闭"。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t22">
+        <h4>任务 2.2 创建数据库中的表</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：表的设计和创建方法</h5>
+          <ul class="klist">
+            <li>表由<b>表结构</b>（字段名称、数据类型、字段长度等）与<b>表内容</b>（记录）两部分组成；先建结构，再输入记录。</li>
+            <li><b>创建表的方法</b>：①"创建"→"表格"→<b>"表"</b>（方便，可定义字段名和大部分字段属性）；②"创建"→"表格"→<b>"表设计"</b>（打开表设计器，可完整定义字段名称、数据类型及字段属性）。</li>
+            <li><b>两种视图</b>：<b>设计视图</b>——编辑表结构（输入、修改字段名称/类型/说明及属性）；<b>数据表视图</b>——浏览和编辑数据记录（插入、修改、删除、查找替换、排序、筛选）。通过"开始"→"视图"下拉列表、右键快捷菜单或状态栏按钮切换。</li>
+          </ul>
+          <h5 class="kp">知识点 2：数据类型（Access 2013）</h5>
+          <table class="kt">
+            <tr><th>数据类型</th><th>用途 / 要点</th></tr>
+            <tr><td>短文本</td><td>文字或文字与数字组合、不需计算的数字（姓名、电话等）；<b>最多 255 个字符</b></td></tr>
+            <tr><td>长文本</td><td>最多能存储 <b>1GB</b> 字符；有"仅追加"和"格式文本"两种属性</td></tr>
+            <tr><td>数字</td><td>需计算的数据：字节型（1 字节，0–255）、整型（2 字节，±32767）、长整型（<b>4 字节</b>）、单精度型、双精度型、小数</td></tr>
+            <tr><td>日期/时间</td><td>存储日期和时间，占 <b>8 字节</b>；格式如常规日期、长日期、长时间等</td></tr>
+            <tr><td>货币</td><td>表示货币值，计算时<b>禁止四舍五入</b>，占 8 字节</td></tr>
+            <tr><td>自动编号</td><td>添加记录时自动插入唯一顺序号（递增 1）或随机编号；<b>每表只允许一个</b>，不能手动修改</td></tr>
+            <tr><td>是/否</td><td>两个值取其一（真/假、是/否、开/关）</td></tr>
+            <tr><td>OLE 对象</td><td>存储声音、图形、图像等（对象链接与嵌入）</td></tr>
+            <tr><td>超链接</td><td>存放超级链接地址（含电子邮件地址）</td></tr>
+            <tr><td>附件</td><td>向记录附加图片和文件（如邮件附件）；仅适用于 .accdb 格式</td></tr>
+            <tr><td>计算字段</td><td>存储计算结果（用表达式计算）——<b>不是</b>数据类型</td></tr>
+            <tr><td>查阅向导</td><td>创建选项列表，查阅另一个表中的数据——<b>不是</b>数据类型</td></tr>
+          </table>
+          <h5 class="kp">知识点 3：主键及其设置方法</h5>
+          <ul class="klist">
+            <li>主键是表中<b>唯一标识一条记录</b>的一个字段或多个字段的组合；<b>一个表只能有一个主键</b>；主键值<b>不允许 NULL 且必须唯一</b>。</li>
+            <li>单字段主键：设计视图中右击字段所在行 → 选"主键"（出现钥匙图标）。</li>
+            <li>多字段主键：按住 <code class="k">Ctrl</code> 选择多个字段 → 右击 → "主键"。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t23">
+        <h4>任务 2.3 对表进行编辑和修改</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：表中字段的属性</h5>
+          <table class="kt">
+            <tr><th>属性</th><th>功能要点</th></tr>
+            <tr><td>字段大小</td><td>设置存储数据长度；<b>只能对"短文本"和"数字"两种类型设置</b>；短文本取值 0–255，默认 255</td></tr>
+            <tr><td>格式</td><td>设置数据的<b>显示方式</b>，不影响数据本身；数字/货币/自动编号有常规数字、货币、百分比等；日期/时间有长短格式；是/否有真/假、是/否、开/关</td></tr>
+            <tr><td>输入掩码</td><td>设置数据的<b>输入格式</b>，保持统一格式并检查输入错误；主要用于文本型和日期型。常用字符：<code class="k">0</code> 必须输入数字；<code class="k">9</code> 可选择输入数字；<code class="k">L</code> 必须输入字母；<code class="k">?</code> 可选择输入字母；<code class="k">A</code> 必须输入字母或数字</td></tr>
+            <tr><td>标题</td><td>字段的"另一个名称"（显示给用户），未指定时默认为字段名</td></tr>
+            <tr><td>默认值</td><td>新记录自动填充的固定值</td></tr>
+            <tr><td>验证规则 / 验证文本</td><td>限制字段取值范围、防止非法输入；违反规则时系统按验证文本给出提示</td></tr>
+          </table>
+          <h5 class="kp">知识点 2：表中字段的编辑修改</h5>
+          <ul class="klist">
+            <li><b>添加字段</b>：设计视图中在空行输入字段名，或"表格工具/设计"→"工具"→"插入行"；数据表视图中在最后一列单击添加，或用"字段"选项卡的数据类型按钮插入。</li>
+            <li><b>删除字段</b>：设计视图"删除行"命令；数据表视图"删除"按钮或右键"删除字段"。</li>
+            <li><b>修改字段</b>：双击字段名重新输入；在"数据类型"下拉列表更换类型；"字段大小"文本框修改大小。</li>
+            <li><b>移动字段</b>：单击字段选择器选中后拖动到目标位置。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t24">
+        <h4>任务 2.4 对表记录进行操作</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：记录的添加、修改和删除</h5>
+          <ul class="klist">
+            <li>记录操作一般在<b>数据表视图</b>中完成（导航窗格双击表打开）。</li>
+            <li>文本、数字、日期/时间、货币、是/否等可直接输入；<b>自动编号字段不能输入</b>；设置了默认值的字段自动填充。</li>
+            <li><b>OLE 对象</b>不能直接输入，需用"插入对象"；插入照片仅 <b>BMP 格式</b>能在窗体中正常显示。</li>
+            <li>行选择器符号：<code class="k">*</code> 表示新记录；黄色矩形表示当前记录；铅笔表示正在输入/编辑。</li>
+            <li>删除满足特定条件的记录应使用<b>删除查询</b>。</li>
+          </ul>
+          <h5 class="kp">知识点 2：记录的查找和替换</h5>
+          <ul class="klist">
+            <li>"开始"→"查找"→"查找/替换"按钮，打开"查找和替换"对话框。</li>
+            <li><b>查找范围</b>：整个表或某个字段；<b>匹配</b>：整个字段、字段的任何部分、字段开头；<b>搜索</b>：向上、向下、全部（3 种）。</li>
+            <li>通配符：<code class="k">*</code> 匹配任意数量字符；<code class="k">?</code> 匹配单个字符。</li>
+          </ul>
+          <h5 class="kp">知识点 3：记录的排序</h5>
+          <ul class="klist">
+            <li>升序（从小到大）/降序（从大到小）。规则：数字按大小；英文字母按 26 字母顺序（大小写视为相同）；中文按拼音顺序；日期时间按先后。</li>
+            <li><b>长文本、超链接、OLE 对象字段不能排序</b>。</li>
+            <li>短文本字段中的数字按字符串（ASCII 码）排序；空值最小；升序时含 NULL 的记录排第一条，NULL 之前不显示空字符串。</li>
+          </ul>
+          <h5 class="kp">知识点 4：记录的筛选（4 种方式）</h5>
+          <ul class="klist">
+            <li><b>公用筛选器</b>：字段名右侧下拉按钮打开，按数据类型提供基本筛选。</li>
+            <li><b>按选定内容筛选</b>：以某字段值为条件（文本筛选器：等于/不等于/包含…；数字筛选器：大于/介于…；日期筛选器：早于/晚于/介于…）。</li>
+            <li><b>按窗体筛选</b>：可为<b>多个字段</b>设置条件，用窗体底部"或"标签确定字段间关系。</li>
+            <li><b>高级筛选</b>：适用于复杂筛选，可指定多个条件/准则并对结果排序。</li>
+          </ul>
+          <h5 class="kp">知识点 5：数据表格式及行列操作</h5>
+          <ul class="klist">
+            <li>设置数据表样式、字体字号、行高列宽、背景色："开始"→"文本格式"选项组。</li>
+            <li>行高列宽：手动拖动调节或"其他"下拉按钮 → "行高"/"字段宽度"设定参数。</li>
+            <li><b>冻结列</b>：字段较多较宽时，将重要字段固定在屏幕上便于查看。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t25">
+        <h4>任务 2.5 设置并编辑表间关系</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：表间关系的相关概念</h5>
+          <ul class="klist">
+            <li><b>关系</b>：在两个表的字段之间建立的联系，通过共有字段把不同表的数据联系起来。</li>
+            <li><b>三种类型</b>：一对一（两表相关字段<b>都是主键</b>）、一对多（仅一方是主键；"一"方为父表、"多"方为子表）、多对多（需借助中间表实现）。</li>
+            <li><b>参照完整性</b>：确保相关表记录之间有效、不会意外删除或更改相关数据，建立关系时一般应实施。
+              <ul>
+                <li><b>级联更新相关字段</b>：修改主表关联字段时自动更新子表相关记录；</li>
+                <li><b>级联删除相关记录</b>：删除主表记录时自动删除子表中相关记录。</li>
+              </ul>
+            </li>
+          </ul>
+          <h5 class="kp">知识点 2：表间关系的建立和维护</h5>
+          <ol class="steps">
+            <li>打开关系窗口："数据库工具"→"关系"组 → "关系"命令。</li>
+            <li>添加表："关系工具/设计"→"显示表"，或右键空白处 → "显示表"；双击或"添加"。</li>
+            <li>建立关系：将主表字段<b>拖动</b>到子表关联字段上 → "编辑关系"对话框 → 勾选"实施参照完整性" → "创建"。连线两端显示 <code class="k">1</code>（一方）和 <code class="k">∞</code>（多方）。</li>
+            <li>维护：双击连线可编辑关系；删除连线（或右键连线 → "删除"）即删除关系；右键 → "全部显示"可显示所有表。</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 项目3 ================= -->
+  <section class="project" id="p3">
+    <div class="proj-head"><h3>项目 3 · 查询的创建与应用</h3><span class="pct">高考真题占比 约 45%（重点）</span></div>
+    <div class="proj-body">
+      <div class="zd"><b>重点：</b>查询的基本概念、查询的类型。<b>难点：</b>SQL 语句；使用 SQL 查询实现简单查询、条件查询、分组统计及多表连接。</div>
+
+      <section class="task open" id="t31">
+        <h4>任务 3.1 查询的基本概念</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：查询的概念与五种类型</h5>
+          <div class="note">查询是按一定条件从表或已建立的查询中检索数据的重要方法，可筛选、统计，还可更改、添加、删除数据。</div>
+          <table class="kt">
+            <tr><th>类型</th><th>特点</th></tr>
+            <tr><td>选择查询</td><td>按指定条件从一个或多个表中获取数据并按指定顺序显示；可分组并计算总和、计数、平均值等</td></tr>
+            <tr><td>参数查询</td><td><b>交互式</b>查询，执行时弹出对话框提示用户输入查询条件再检索记录</td></tr>
+            <tr><td>交叉表查询</td><td>对字段分组：一组列在左侧（行标题）、一组列在上部（列标题），在行列<b>交叉处</b>显示计算值</td></tr>
+            <tr><td>操作查询</td><td>对记录进行复制和更新，含 4 种：<b>追加查询、删除查询、更新查询、生成表查询</b></td></tr>
+            <tr><td>SQL 查询</td><td>直接用 SQL 语句创建，含 4 种：<b>联合查询、传递查询、数据定义查询、子查询</b></td></tr>
+          </table>
+          <h5 class="kp">知识点 2：查询的条件设置</h5>
+          <ul class="klist">
+            <li>条件表达式由运算符、数据、函数、字段名组合而成；表示查询条件的表达式返回值只有 <code class="k">True</code> / <code class="k">False</code>。</li>
+            <li><b>定界符规则</b>：字段名直接书写；文本型加 <code class="k">" "</code>；日期/时间型加 <code class="k"># #</code>。</li>
+          </ul>
+          <table class="kt">
+            <tr><th>运算符类别</th><th>成员</th></tr>
+            <tr><td>算术运算符</td><td>+（加）、−（减）、*（乘）、/（除）、\（整除）、Mod（取余）、^（乘方）</td></tr>
+            <tr><td>关系运算符</td><td>&lt;、&lt;=、&gt;=、&gt;、=、&lt;&gt;（不等于）</td></tr>
+            <tr><td>逻辑运算符</td><td><code class="k">Not</code>（非）、<code class="k">And</code>（与：真真为真）、<code class="k">Or</code>（或：假假为假）</td></tr>
+            <tr><td>特殊运算符</td><td><code class="k">Is Null / Is Not Null</code>；<code class="k">Like</code>（模式匹配，配通配符 * 和 ?）；<code class="k">In</code>（值列表成员）；<code class="k">Between … And …</code>（闭区间）</td></tr>
+          </table>
+          <table class="kt">
+            <tr><th>常用函数</th><th>功能</th><th>汇总函数</th><th>功能</th></tr>
+            <tr><td>Date()</td><td>返回当前系统日期</td><td>Avg()</td><td>求平均值</td></tr>
+            <tr><td>Year() / Month() / Day()</td><td>返回年 / 月（1–12）/ 日（1–31）</td><td>Sum()</td><td>求和</td></tr>
+            <tr><td>Now()</td><td>返回系统当前日期和时间</td><td>Count()</td><td>统计记录个数</td></tr>
+            <tr><td>Len()</td><td>获得文本的字符数</td><td>Max() / Min()</td><td>求最大 / 最小值</td></tr>
+            <tr><td>Left() / Mid()</td><td>取左侧 / 指定起始位置的指定数目字符</td><td colspan="2">使用聚合函数的前提是<b>分组</b></td></tr>
+            <tr><td>Int()</td><td>得到不大于表达式的最大整数</td><td colspan="2"></td></tr>
+          </table>
+          <div class="tip"><b>示例：</b>查询书名中带"大数据"：<code class="k">Like "*大数据*"</code>；成绩 70–90：<code class="k">&gt;=70 And &lt;90</code> 或 <code class="k">Between 70 And 89</code>。</div>
+        </div>
+      </section>
+
+      <section class="task" id="t32">
+        <h4>任务 3.2 使用查询向导创建查询</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：创建查询的两种方法与三种视图</h5>
+          <ul class="klist">
+            <li><b>两种方法</b>：<b>查询向导</b>（操作简单，可选择一个或多个表/字段，但<b>不能设置查询条件</b>）与<b>查询设计器</b>（功能强大、丰富）。</li>
+            <li><b>三种视图</b>：
+              <ul>
+                <li><b>数据表视图</b>：以行列格式显示查询结果；</li>
+                <li><b>设计视图</b>：设计查询的窗口，可创建新查询，也可<b>修改和编辑已有查询</b>；</li>
+                <li><b>SQL 视图</b>：显示当前查询的 SQL 语句，可建立联合、传递、数据定义等 SQL 特定查询。</li>
+              </ul>
+            </li>
+            <li>简单查询向导操作流程：创建 → 查询向导 → 简单查询向导 → 选表/查询 → 添加字段 → 选"明细"或"汇总" → 输入标题 → 完成。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t33">
+        <h4>任务 3.3 创建选择查询</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：查询的设计视图</h5>
+          <ul class="klist">
+            <li>打开："创建"→"查询"→"查询设计"。</li>
+            <li>设计视图分两部分：<b>字段列表区</b>（上半部分，显示所选表的字段，可添加/删除表和查询）和<b>设计网格区</b>（下半部分，每列对应查询结果集中的一个字段）。</li>
+          </ul>
+          <table class="kt">
+            <tr><th>设计网格行</th><th>作用</th></tr>
+            <tr><td>字段</td><td>设置查询时要选择的字段</td></tr>
+            <tr><td>表</td><td>设置字段所在的表或查询的名称</td></tr>
+            <tr><td>排序</td><td>定义字段的排序方式</td></tr>
+            <tr><td>显示</td><td>定义字段是否在查询结果中显示</td></tr>
+            <tr><td>条件</td><td>设置字段的限制条件</td></tr>
+            <tr><td>或</td><td>设置"或"条件来限定记录的选择</td></tr>
+          </table>
+          <h5 class="kp">知识点 2：在查询中进行计算</h5>
+          <ul class="klist">
+            <li>使用设计网格中的<b>"总计"行</b>，可对全部记录或记录组计算统计值。</li>
+            <li>聚合函数：合计、平均值、最小值、最大值、计数、标准差、方差、第一条记录、最后一条记录。</li>
+            <li>添加<b>计算字段</b>：用表达式生成器在查询设计视图中创建，结果作为查询输出的一部分。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t34">
+        <h4>任务 3.4 创建参数查询</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：参数查询与表间连接</h5>
+          <ul class="klist">
+            <li>参数查询是<b>交互式</b>查询：运行时显示对话框提示输入查询信息，按输入的条件检索记录；可建立单参数或多参数查询。</li>
+            <li>参数写法：在字段"条件"行输入 <code class="k">[请输入供应商名称:]</code>——<b>定界符是方括号 [ ]</b>；提示文本不能与字段名完全相同。</li>
+            <li>多表查询需先建立表关系；未建立时可在设计视图中将一个表的字段<b>拖到</b>另一个表的相等字段上手工添加连接；单击连线变粗后右键"删除"可删除连接。</li>
+          </ul>
+          <h5 class="kp">知识点 2：查询设计视图中字段的操作</h5>
+          <ul class="klist">
+            <li><b>添加字段</b>：拖动字段到设计网格，或双击字段列表中的字段。</li>
+            <li><b>删除列</b>：选中列 → "删除列"命令或按 <code class="k">Delete</code>。</li>
+            <li><b>插入列</b>："插入列"命令或选中整列按 <code class="k">Insert</code>。</li>
+            <li><b>移动字段</b>：光标放列顶部选中整列后拖动。</li>
+            <li><b>添加/删除条件</b>：单击"条件"单元格输入或用表达式生成器输入；删除条件按 <code class="k">Delete</code>。</li>
+            <li><b>更改字段显示标题</b>：右键字段 → "属性" → "字段属性"对话框的"标题"框设置。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t35">
+        <h4>任务 3.5 创建交叉表查询</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：创建交叉表查询的方法（三要素）</h5>
+          <ul class="klist">
+            <li><b>行标题</b>：放在交叉表<b>最左端</b>，将某字段数据放入指定行；</li>
+            <li><b>列标题</b>：放在交叉表<b>最上面</b>，将某字段数据放入指定列；</li>
+            <li><b>值</b>：放在行与列<b>交叉位置</b>，需指定总计项（合计、平均值、计数等）。</li>
+            <li>创建步骤：设计视图添加字段 → "查询设计/工具"→"查询类型"→<b>"交叉表"</b>（出现"交叉表"行）→ 分别选择行标题 / 列标题 / 值 → 在"值"字段的"总计"行选择聚合函数 → 保存。</li>
+          </ul>
+          <div class="tip"><b>注意：</b>"条件"不是交叉表查询三要素；交叉表查询可基于多个表/查询创建。</div>
+        </div>
+      </section>
+
+      <section class="task" id="t36">
+        <h4>任务 3.6 创建操作查询（4 种）</h4>
+        <div class="task-body">
+          <table class="kt">
+            <tr><th>类型</th><th>功能要点</th></tr>
+            <tr><td>生成表查询</td><td>利用一个或多个表的<b>全部或部分数据建立新表</b>；经常从多表提取数据时效率高（表访问比查询快）</td></tr>
+            <tr><td>追加查询</td><td>将一个或多个表中符合条件的记录<b>追加到另一个表的尾部</b></td></tr>
+            <tr><td>删除查询</td><td>从一个或多个表中<b>删除记录</b>；跨多表删除须：①已定义关系 ②实施参照完整性 ③选中"级联删除相关记录"。删除后<b>不能用"撤销"恢复</b>，须慎重</td></tr>
+            <tr><td>更新查询</td><td>对一个或多个表中的<b>一组记录进行批量更新修改</b>（如全体员工工资增加 1500 元）</td></tr>
+          </table>
+          <div class="note">操作查询一旦执行就直接修改数据库文件中的数据并永久保存，执行前应确认查询类型（"查询设计/工具"→"查询类型"）并谨慎"运行"。</div>
+        </div>
+      </section>
+
+      <section class="task" id="t37">
+        <h4>任务 3.7 创建 SQL 查询</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：SQL 语言与 SELECT 语句基本格式</h5>
+          <div class="note">SQL（Structured Query Language）是结构化查询语言，独立于平台，具有开放性、可移植性和扩展性；语句不分大小写，但所有标点必须用<b>半角西文符号</b>。</div>
+          <pre class="sql"><span class="kw">SELECT</span> [表名.]字段名列表 [AS 列标题]
+[<span class="kw">INTO</span> 新表名]
+<span class="kw">FROM</span> 表名或查询名[, 表名或查询名…]
+[<span class="kw">WHERE</span> 条件表达式]
+[<span class="kw">GROUP BY</span> 分组字段列表 [<span class="kw">HAVING</span> 分组条件]]
+[<span class="kw">ORDER BY</span> 列名 [ASC|DESC]]</pre>
+          <table class="kt">
+            <tr><th>子句</th><th>作用</th></tr>
+            <tr><td>SELECT</td><td>指定要查询的字段；<code class="k">*</code> 表示所有字段；<code class="k">DISTINCT</code> 去除重复行</td></tr>
+            <tr><td>INTO</td><td>用查询结果创建新表</td></tr>
+            <tr><td>FROM</td><td>指定数据来自哪些表、查询或链接表</td></tr>
+            <tr><td>WHERE</td><td>给出查询条件；可用 IN（列表多值）、BETWEEN…AND（区间）、LIKE（模糊查询）</td></tr>
+            <tr><td>GROUP BY</td><td>指定记录的分组字段</td></tr>
+            <tr><td>HAVING</td><td>指定查询结果的<b>附加筛选条件</b>，通常与 GROUP BY 一起使用</td></tr>
+            <tr><td>ORDER BY</td><td>对结果排序：<code class="k">ASC</code> 升序、<code class="k">DESC</code> 降序</td></tr>
+          </table>
+          <h5 class="kp">知识点 2：创建数据定义查询</h5>
+          <p style="font-size:14px;">每个数据定义查询只能由<b>一个</b>数据定义语句组成。</p>
+          <table class="kt">
+            <tr><th>命令动词</th><th>SQL 功能</th></tr>
+            <tr><td><code class="k">CREATE TABLE</code></td><td>创建一个数据表</td></tr>
+            <tr><td><code class="k">ALTER TABLE</code></td><td>对已有表进行修改（修改表结构）</td></tr>
+            <tr><td><code class="k">DROP TABLE</code></td><td>从数据库中删除表，或删除字段/字段组的索引</td></tr>
+            <tr><td><code class="k">CREATE INDEX</code></td><td>为字段或字段组创建索引</td></tr>
+          </table>
+          <h5 class="kp">知识点 3：创建子查询</h5>
+          <ul class="klist">
+            <li>子查询是<b>嵌套于其他 SQL 语句中</b>的查询（内部查询），一个查询最多可嵌套 <b>32 层</b>；通常作为外部查询 WHERE 子句的一部分，替代条件表达式。</li>
+            <li>子查询通常用括号 <code class="k">( )</code> 包围，可以是简单或复杂的 SELECT 语句。</li>
+          </ul>
+          <pre class="sql"><span class="kw">SELECT</span> 姓名, 出生日期, 入职时间
+<span class="kw">FROM</span> 员工
+<span class="kw">WHERE</span> 姓名=<span class="kw">"红红"</span>;</pre>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 项目4 ================= -->
+  <section class="project" id="p4">
+    <div class="proj-head"><h3>项目 4 · 窗体的创建与应用</h3><span class="pct">高考真题占比 约 10%</span></div>
+    <div class="proj-body">
+      <div class="zd"><b>重点：</b>窗体的功能和作用；窗体的视图和类型。<b>难点：</b>窗体的创建方法。</div>
+
+      <section class="task open" id="t41">
+        <h4>任务 4.1 创建窗体的基本方法</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：窗体概述</h5>
+          <ul class="klist">
+            <li>窗体是用户与数据库之间互动的<b>重要对象/主要接口</b>，可方便地进行数据的输入、编辑、查询、排序、筛选和显示，把其他对象组织起来提供友好界面。</li>
+          </ul>
+          <h5 class="kp">知识点 2：窗体的创建方法（"创建"选项卡）</h5>
+          <table class="kt">
+            <tr><th>按钮</th><th>特点</th></tr>
+            <tr><td>窗体</td><td><b>最快</b>的创建方式，数据源<b>所有字段</b>自动放入窗体</td></tr>
+            <tr><td>窗体设计</td><td>切换到设计视图，<b>自定义</b>窗体布局和设计</td></tr>
+            <tr><td>空白窗体</td><td>以布局视图设计，适用于<b>少量字段</b>的窗体</td></tr>
+            <tr><td>窗体向导</td><td>引导创建基于单个或多个表/查询的窗体，可选择字段和布局（纵栏表、表格等）</td></tr>
+            <tr><td>导航</td><td>创建具有导航功能的窗体（下拉可选类型）</td></tr>
+            <tr><td>其他窗体</td><td>创建特定类型窗体，如网页形式的窗体</td></tr>
+          </table>
+          <div class="tip"><b>要点：</b>保存窗体的快捷键是 <code class="k">Ctrl+S</code>；SQL 语句不能创建窗体。</div>
+          <h5 class="kp">知识点 3：窗体的视图和类型</h5>
+          <ul class="klist">
+            <li><b>4 种视图</b>：<b>窗体视图</b>（查看设计效果、输入和修改数据）；<b>数据表视图</b>（表格形式显示、支持编辑）；<b>布局视图</b>（显示实际数据，可调整控件大小和字段属性）；<b>设计视图</b>（设计和修改窗体，<b>不显示基础数据</b>，主要用于显示设计方案）。</li>
+            <li><b>类型</b>（按数据显示方式/显示关系）：纵栏式、表格式、数据表、主/子窗体、图表窗体等。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t42">
+        <h4>任务 4.2 使用窗体的设计视图创建窗体</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：窗体的组成（节）</h5>
+          <table class="kt">
+            <tr><th>节</th><th>作用</th></tr>
+            <tr><td>窗体页眉</td><td>窗体视图顶部，放窗体标题或使用说明；数据表视图中不显示</td></tr>
+            <tr><td>窗体页脚</td><td>窗体视图底部，常放命令按钮等操作控件；数据表视图中不显示</td></tr>
+            <tr><td>页面页眉</td><td><b>打印时</b>每页顶部，显示标题、字段标题等</td></tr>
+            <tr><td>页面页脚</td><td><b>打印时</b>每页底部，显示日期、页码等</td></tr>
+            <tr><td><b>主体</b></td><td>窗体主要部分，<b>展示数据</b>的区域（绑定字段控件所在）</td></tr>
+          </table>
+          <div class="note">新建窗体默认只包含"主体"；右键可添加其他节。调整节大小：光标移到节边界变双向箭头后拖动；右键可开/关"标尺"和"网格"。</div>
+          <h5 class="kp">知识点 2：窗体控件</h5>
+          <ul class="klist">
+            <li><b>控件类型（3 类）</b>：<b>绑定控件</b>（连接到表/查询字段，用于显示、输入和修改数据）；<b>未绑定控件</b>（无数据来源，用于提示和装饰）；<b>计算控件</b>（以表达式为数据源）。</li>
+          </ul>
+          <table class="kt">
+            <tr><th>常用控件</th><th>功能</th><th>常用控件</th><th>功能</th></tr>
+            <tr><td>文本框</td><td>键入、查看或修改与数据源关联的数据</td><td>组合框</td><td>文本输入 + 列表选择（两者兼具）</td></tr>
+            <tr><td>标签</td><td>展示文本说明信息</td><td>列表框</td><td>从列表中选择条目（不能输入）</td></tr>
+            <tr><td>命令按钮</td><td>执行特定操作（保存、查询等）</td><td>复选框</td><td>多选</td></tr>
+            <tr><td>选项卡</td><td>多选项卡界面</td><td>选项按钮</td><td>单选</td></tr>
+            <tr><td>超链接</td><td>可点击链接导向网页/文件</td><td>选项组</td><td>一组选项，配单选/复选</td></tr>
+            <tr><td>子窗体/子报表</td><td>嵌入另一个窗体或报表</td><td>绑定对象框</td><td>显示与字段绑定的 OLE 对象</td></tr>
+            <tr><td>图像</td><td>放置静态图片，不支持交互编辑</td><td>矩形/直线</td><td>布局、装饰</td></tr>
+          </table>
+          <ul class="klist">
+            <li><b>选择控件</b>：单击单个；拖动框选相邻；<code class="k">Shift</code>/<code class="k">Ctrl</code>+单击多个不相邻；<code class="k">Ctrl+A</code> 全选。</li>
+            <li><b>移动</b>：拖动移动句柄（单独移动控件）；拖动控件本体（带标签一起移动）；方向键微调。</li>
+            <li><b>调整大小</b>：拖动调整句柄；<code class="k">Shift+方向键</code>。</li>
+            <li><b>对齐</b>："窗体设计工具/排列"→"对齐"：靠左、靠右、靠上、靠下、对齐网格。</li>
+            <li><b>间距</b>："大小/空格"：水平/垂直的相等、增加、减少。</li>
+            <li><b>删除</b>：选中按 <code class="k">Delete</code>（带标签的控件删除时标签同时删除）。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t43">
+        <h4>任务 4.3 对窗体进行编辑</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：设置窗体属性</h5>
+          <ul class="klist">
+            <li>通过"属性表"窗格设置（"窗体设计工具/设计"→"工具"→"属性表"），包括格式和数据来源等。</li>
+            <li>可设置：标题、背景图片及路径、图片缩放模式和对齐方式、是否显示记录选择器、是否显示导航按钮、滚动条、最大/最小化按钮等。</li>
+            <li>各节背景色相互独立，需分别设置；<b>透明背景色不能应用到窗体</b>（透明按钮被禁用）。</li>
+          </ul>
+          <h5 class="kp">知识点 2：设置窗体上控件的属性</h5>
+          <ul class="klist">
+            <li>右键控件 → "属性"打开属性表；属性分为<b>格式、数据、事件、其他</b>（及"全部"）选项卡。</li>
+            <li>可设置宽度和高度；背景样式（"常规"或"透明"）；前景颜色（文本颜色）；字体名称和大小；"特殊效果"（凸起、凹陷等立体效果）。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t44">
+        <h4>任务 4.4 创建主/子窗体</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：主/子窗体的概念与作用</h5>
+          <ul class="klist">
+            <li>主窗体展示<b>主要数据表</b>（"一"方）信息，子窗体展示<b>相关联的次要数据表</b>（"多"方）信息。</li>
+            <li>创建前提：数据库中已建立正确的<b>一对多关系</b>；主/子窗体联动的关键是<b>源数据间的关联字段</b>。</li>
+            <li>创建步骤：①选择数据源（有关联的表或查询）→ ②创建窗体（自动生成主/子结构，或用"子窗体/子报表"控件）→ ③设计视图编辑 → ④命名保存。</li>
+            <li>主窗体记录变更时，子窗体显示内容自动更新。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t45">
+        <h4>任务 4.5 窗体的基本操作</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：记录的浏览与增、删、改</h5>
+          <table class="kt">
+            <tr><th>导航条按钮</th><th>快捷键</th><th>功能</th></tr>
+            <tr><td>第一条记录</td><td><code class="k">Ctrl+Home</code></td><td>跳转首记录</td></tr>
+            <tr><td>上一条 / 下一条</td><td><code class="k">PageUp</code> / <code class="k">PageDown</code></td><td>前后翻记录</td></tr>
+            <tr><td>尾记录</td><td><code class="k">Ctrl+End</code></td><td>跳转末记录</td></tr>
+            <tr><td>新（空白）记录</td><td><code class="k">Ctrl++</code></td><td>新增记录</td></tr>
+          </table>
+          <ul class="klist">
+            <li>修改记录：先定位字段（<code class="k">Tab</code> / <code class="k">Shift+Tab</code> 移动）；<b>自动编号类型数据不能修改</b>。</li>
+            <li>添加记录：导航条"新记录"按钮，或"开始"→"记录"→"新建"。</li>
+            <li>删除记录："开始"→"记录"→"删除"→"删除记录"并确认；删除当前字段则只删字段值。</li>
+          </ul>
+          <h5 class="kp">知识点 2：记录的查找、排序与筛选</h5>
+          <ul class="klist">
+            <li>查找：导航栏搜索框，或"查找和替换"对话框（快捷键 <code class="k">Ctrl+F</code>）。</li>
+            <li>排序："开始"→"排序和筛选"→"升序/降序"，与表中的排序方法相同。</li>
+            <li>筛选：选择筛选和高级筛选，方法同表；用"切换筛选"按钮执行或取消筛选。</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 项目5 ================= -->
+  <section class="project" id="p5">
+    <div class="proj-head"><h3>项目 5 · 报表的创建与应用</h3><span class="pct">高考真题占比 约 10%</span></div>
+    <div class="proj-body">
+      <div class="zd"><b>重点：</b>使用向导创建报表；使用报表设计视图创建和修改报表；创建子报表。<b>难点：</b>向报表中添加控件、编辑修改控件及其属性；报表的分组与排序、计算和汇总。</div>
+
+      <section class="task open" id="t51">
+        <h4>任务 5.1 创建报表的基本方法</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：报表的概念与创建方法</h5>
+          <ul class="klist">
+            <li>报表按不同形式<b>显示和打印</b>数据库中的数据；数据来源于<b>表或查询</b>；可排序、分组，可用公式和函数汇总计算；<b>不能输入数据</b>。</li>
+            <li>"报表"选项组有 <b>5 种</b>创建方法：报表、报表设计、报表向导、标签、空报表。</li>
+            <li><b>报表设计</b>是创建和设计报表<b>最完善</b>的方法，可创建复杂报表并添加控件。</li>
+            <li><b>标签</b>是特殊类型的报表，用于制作名片、邮件标签、工资标签等。</li>
+          </ul>
+          <h5 class="kp">知识点 2：报表及其分类（3 种）</h5>
+          <ul class="klist">
+            <li><b>纵栏式报表</b>：每条记录的各字段从上到下排列，左字段名、右字段值。</li>
+            <li><b>表格式报表</b>：以行列格式显示打印，一条记录的所有字段显示在<b>同一行</b>，多条记录从上到下依次显示（便于同时浏览多条记录）。</li>
+            <li><b>标签式报表</b>：每行两列或三列显示多条记录，用于打印名片、信封、产品标签。</li>
+          </ul>
+          <h5 class="kp">知识点 3：报表的视图（4 种）</h5>
+          <ul class="klist">
+            <li><b>报表视图</b>：设计完成后最终打印的视图，可对报表展开高级筛选。</li>
+            <li><b>设计视图</b>：创建新报表或修改已有报表，可利用"控件"选项组添加控件。</li>
+            <li><b>打印预览</b>：显示打印效果，包含实际数据。</li>
+            <li><b>布局视图</b>：快速浏览页面布局，可在显示数据的情况下调整版式、列宽，添加分组和汇总。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t52">
+        <h4>任务 5.2 使用报表设计创建报表</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：报表结构（节）</h5>
+          <ul class="klist">
+            <li><b>空白报表只有 3 个节</b>（页面页眉、主体、页面页脚）；<b>常见报表 5 个节</b>（+报表页眉、报表页脚）；<b>完整报表 7 个节</b>（再加组页眉、组页脚）。</li>
+            <li><b>报表页眉/页脚</b>：一个报表只有一组；页眉在<b>第一页开始</b>处显示打印（放徽标、报表标题）；页脚在<b>最后一页页尾</b>显示（放总结性文字、整份报表汇总）。</li>
+            <li><b>页面页眉/页脚</b>：每页顶端/底部；表格式报表可用页面页眉显示<b>字段名称</b>；页面页脚显示日期、页码或本页汇总。</li>
+            <li><b>主体</b>：显示记录数据的主要部分。</li>
+            <li><b>组页眉/组页脚</b>：组开头放分组输出/分组统计；组结尾放组名称、组汇总计数。</li>
+            <li>节左侧小方块为"节选择器"；页眉/页脚只能<b>成对</b>添加或删除，删除节会同时删除节中已有控件。</li>
+          </ul>
+          <h5 class="kp">知识点 2：报表的控件及属性</h5>
+          <ul class="klist">
+            <li>控件分 3 类：<b>绑定控件</b>（与字段绑定显示字段值）、<b>未绑定控件</b>（显示文本、直线、图形等）、<b>计算控件</b>（建立在表达式基础上用于计算）。</li>
+            <li>属性表窗格中报表属性分"格式、数据、事件、其他、全部"5 个选项卡；未选数据源时可在"数据"→"记录源"中选择或修改。</li>
+            <li>计算控件表达式以<b>等号 = 开头</b>，字段用 <code class="k">[ ]</code> 定界：如总价 <code class="k">=[商品单价]*[数量]</code>。</li>
+          </ul>
+          <h5 class="kp">知识点 3：报表设计视图创建报表</h5>
+          <ul class="klist">
+            <li>添加字段方法：①先添加控件再绑定字段；②直接从"字段列表"把字段拖到相应节（附加标签放页面页眉、文本框放主体，上下对应）。</li>
+            <li>把未分组报表改为分组报表要使用<b>报表设计视图</b>。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t53">
+        <h4>任务 5.3 报表的编辑及打印</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：报表的背景图片</h5>
+          <ul class="klist">
+            <li>缩放模式 <b>5 种</b>：<b>剪裁</b>（按控件大小自动剪裁）、<b>拉伸</b>（水平/垂直方向拉伸以匹配报表）、<b>缩放</b>（放大或缩小以适合报表）、水平拉伸、垂直拉伸。</li>
+            <li>图片对齐方式 <b>5 种</b>：左上、右上、中心、左下、右下。</li>
+          </ul>
+          <h5 class="kp">知识点 2：添加页码、日期和时间</h5>
+          <ul class="klist">
+            <li>"报表"按钮/向导创建时自动添加当前日期；报表设计创建时手动添加。</li>
+            <li>首页显示页码：勾选"页码"对话框中的"首页显示页码"复选框。</li>
+            <li>"共 N 页，第 M 页"表达式：<code class="k">="共"&amp;[Pages]&amp;"页，第"&amp;[Page]&amp;"页"</code>。</li>
+            <li>页码对齐方式 <b>5 种</b>：左、居中、右、内、外。</li>
+          </ul>
+          <h5 class="kp">知识点 3：页面设置</h5>
+          <p style="font-size:14px;">"报表设计工具/页面设置"→"页面布局"→"页面设置"，对话框 3 个选项卡：</p>
+          <ul class="klist">
+            <li><b>打印选项</b>：设置页边距；</li>
+            <li><b>页</b>：设置纸张大小和方向，选择打印机；</li>
+            <li><b>列</b>："列数"设置页面分几列，"行间距"设置列间距离。</li>
+          </ul>
+          <h5 class="kp">知识点 4：报表的编辑及修改</h5>
+          <ul class="klist">
+            <li>选择控件：全部 <code class="k">Ctrl+A</code>；相邻拖动框选；不相邻按住 <code class="k">Ctrl</code>（或 Shift）选择。</li>
+            <li>"页眉/页脚"选项组插入"日期和时间"时，只能插入到<b>报表页眉</b>节，之后可移动到其他节。</li>
+            <li>细微调整线条长度/角度：选中线条 + <code class="k">Shift</code>+方向键；调整位置：<code class="k">Ctrl</code>+方向键。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t54">
+        <h4>任务 5.4 报表的操作及应用</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：报表的分组和排序</h5>
+          <ul class="klist">
+            <li><b>分组</b>：将具有共同特征的若干条相关记录组成一个集合；分组后相关记录集中显示，可设置组标题和汇总信息。</li>
+            <li>可按"日期/时间、文本、数字、货币"类型字段分组。</li>
+            <li><b>报表向导</b>排序：最多按 <b>4 个字段</b>，且只有字段能作为排序依据；<b>报表设计</b>：最多 <b>10 个字段</b>分组/排序，且可使用<b>表达式</b>作依据。</li>
+            <li>在"分组、排序和汇总"窗格中选择字段、指定排序方式、设置组页眉页脚属性；删除分组字段会同时删除组页眉/组页脚节及其中控件，<b>不能恢复</b>。</li>
+          </ul>
+          <h5 class="kp">知识点 2：报表的运算</h5>
+          <ul class="klist">
+            <li><b>计算控件</b>：显示表达式结果的控件，表达式变化时显示结果随之改变。</li>
+            <li>一组数据运算：计算控件放<b>组页眉/组页脚</b>；整个报表运算：放<b>报表页眉/报表页脚</b>。</li>
+            <li>常用运算函数（表达式以 = 开头）：<code class="k">=Count(*)</code> 计数；<code class="k">=Sum([字段])</code> 求和；<code class="k">=Avg([字段])</code> 平均；<code class="k">=Max([字段])</code> / <code class="k">=Min([字段])</code> 最大/最小。</li>
+            <li>表达式输入位置：直接在控件中输入；或文本框"属性表"→"数据"→"控件来源"；或表达式生成器。</li>
+            <li>防止一组数据跨页：组属性设置"将整个组放在同一页上"。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t55">
+        <h4>任务 5.5 创建子报表</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li><b>子报表</b>：出现在另一个报表（主报表）内部的报表；主/子报表关系可以是<b>一对一或一对多</b>。</li>
+            <li>创建方法 2 种：①先创建主报表，再通过"控件"选项组的<b>"子窗体/子报表"控件</b>创建子报表；②将已有的报表作为子报表添加到其他报表中。</li>
+            <li>创建前须确保主、子报表间已建立正确联系。</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 项目6 ================= -->
+  <section class="project" id="p6">
+    <div class="proj-head"><h3>项目 6 · 宏的使用</h3><span class="pct">高考真题占比 约 4%</span></div>
+    <div class="proj-body">
+      <div class="zd"><b>重点：</b>理解宏及其基本功能。<b>难点：</b>掌握创建宏的基本操作方法。</div>
+
+      <section class="task open" id="t61">
+        <h4>任务 6.1 认识并创建宏</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点 1：宏的相关概念及功能</h5>
+          <ul class="klist">
+            <li><b>宏</b>：由一个或多个操作组成的集合，是一种简化的编程语言；所有操作封装在一起，必须一次全部执行，操作名称不能更改。</li>
+            <li>宏分两大类：<b>独立宏</b>与<b>嵌入式宏</b>（嵌入到窗体、控件或报表的事件属性中，成为其属性）。</li>
+            <li>数据宏两种类型：由<b>表事件触发</b>的数据宏、为响应<b>按名称调用</b>而运行的数据宏。</li>
+            <li><b>宏组</b>：包含两个以上宏名的宏集合；每个宏必须命名，使用时每次只执行一个，调用格式：<code class="k">宏组名.宏名</code>。</li>
+            <li>宏的功能：打开/关闭表、查询、窗体等对象；报表预览打印、查询执行；筛选查找记录；警告信息框、响铃；移动窗口、改变大小；数据导入/导出；定制菜单；设置控件属性。</li>
+          </ul>
+          <h5 class="kp">知识点 2：认识宏设计器</h5>
+          <ul class="klist">
+            <li>创建入口："创建"→"宏与代码"→"宏"，进入宏设计视图。</li>
+            <li>设计视图 3 个窗格：左<b>导航窗格</b>、中<b>宏设计器</b>、右<b>"操作目录"窗格</b>。</li>
+            <li>操作目录 3 部分：<b>程序流程</b>（注释 Comment、组 Group、条件 If、子宏 Submacro）；<b>操作</b>（窗口管理、宏命令、筛选/查询/搜索、数据导入导出、数据库对象、数据输入操作、系统命令等）；下部为本数据库中的各种宏。</li>
+            <li><b>宏由 5 部分组成</b>：宏名、条件、宏操作、参数、注释。</li>
+          </ul>
+          <table class="kt">
+            <tr><th>常用宏操作</th><th>功能</th><th>常用宏操作</th><th>功能</th></tr>
+            <tr><td>OpenTable</td><td>打开表</td><td>OpenQuery</td><td>打开查询</td></tr>
+            <tr><td>OpenForm</td><td>打开窗体</td><td>OpenReport</td><td>打开报表</td></tr>
+            <tr><td>MaximizeWindow</td><td>窗口最大化</td><td>MinimizeWindow</td><td>窗口最小化</td></tr>
+            <tr><td>RestoreWindow</td><td>还原窗口大小</td><td>Close</td><td>关闭指定窗口</td></tr>
+            <tr><td>MsgBox</td><td>显示警告/消息信息框</td><td>Beep</td><td>响铃</td></tr>
+            <tr><td>QuitAccess</td><td>关闭所有窗口，退出 Access</td><td>StopMacro</td><td>取消（停止）宏</td></tr>
+            <tr><td>RunMacro</td><td>运行宏</td><td>AddMenu</td><td>创建自定义菜单</td></tr>
+            <tr><td>FindRecord</td><td>查找符合条件的第一条记录</td><td>GoToRecord</td><td>使指定记录变为当前记录</td></tr>
+            <tr><td>GoToControl</td><td>把焦点移到指定控件上</td><td>GoToPage</td><td>光标移到特定页第一个字段</td></tr>
+            <tr><td>Hourglass</td><td>宏运行时鼠标显示沙漏状</td><td colspan="2"></td></tr>
+          </table>
+          <h5 class="kp">知识点 3：宏的运行</h5>
+          <ul class="klist">
+            <li>①导航窗格中<b>双击</b>宏名称；②设计视图中"宏工具/设计"→"运行"；③在窗体、控件、报表和菜单中调用；④<b>自动执行宏</b>：宏名固定设为 <code class="k">AutoExec</code>，每次启动数据库自动执行。</li>
+            <li>宏执行前必须保存；用<b>单步执行</b>可跟踪执行过程、发现并改正错误。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t62">
+        <h4>任务 6.2 创建宏组</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li><b>宏组</b>：一个宏中包含两个或多个宏（子宏）；每个子宏相互独立，功能相近或操作相关的宏组织在一起便于管理；宏组也是数据库对象。</li>
+            <li>创建：宏设计视图中双击操作目录的 <code class="k">Submacro</code>，添加子宏及宏名，创建多个子宏组成宏组。</li>
+            <li>引用宏组中的宏格式：<code class="k">宏组名.宏名</code>（点分隔）。</li>
+            <li>实例：为窗体添加"最大化/最小化/还原"按钮 → 分别调用宏组中 MaximizeWindow、MinimizeWindow、RestoreWindow 宏。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t63">
+        <h4>任务 6.3 创建条件宏</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li>条件宏：满足条件时执行相应操作，不满足则继续下一个操作；条件是<b>计算结果为逻辑值的表达式</b>，通过 <code class="k">If</code> 语句设置。</li>
+            <li>执行逻辑：条件为 True 时执行该条件块中所有宏操作；为 False 时忽略并转到下一个条件表达式或空条件。</li>
+            <li>创建：宏设计视图"添加新操作"选 <code class="k">If</code> → 输入条件表达式 → 添加操作命令。</li>
+            <li>条件表达式中可包含算术、逻辑、常数、函数、控件、字段名和属性值，如 <code class="k">IsNull([Text1])</code>。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t64">
+        <h4>任务 6.4 创建数据宏</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li><b>数据宏</b>是一种"触发器"，在表的<b>事件</b>（更改前、删除前、插入后、更改后、删除后）中控制用户操作；每当表中添加、更新、删除数据时触发表事件。</li>
+            <li>作用：检查输入数据是否合理（超范围给出提示）；可插入、修改和删除记录，比查询更新速度快；对无法用查询实现更新的 Web 数据库尤其有用。</li>
+            <li>管理入口："表格工具/表"→"前期事件"等；常用操作 <code class="k">RaiseError</code>（设置错误号和错误描述）；<b>数据宏存在于对应的表中，不显示在导航窗格的宏对象下</b>。</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 项目7 ================= -->
+  <section class="project" id="p7">
+    <div class="proj-head"><h3>项目 7 · 数据安全与数据交换</h3><span class="pct">高考真题占比 约 4%</span></div>
+    <div class="proj-body">
+      <div class="zd"><b>重点：</b>了解数据库的压缩和修复方法。<b>难点：</b>掌握数据库的导入与导出方法。</div>
+
+      <section class="task open" id="t71">
+        <h4>任务 7.1 数据库的压缩、修复</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li>压缩数据库<b>不是压缩数据</b>，而是清除未使用的空间来缩小数据库文件（重新组织文件、整合碎片、删除无效空间）。</li>
+            <li><b>手动压缩和修复</b>："数据库工具"→"工具"→"压缩和修复数据库"；压缩和修复<b>同时完成</b>。</li>
+            <li><b>自动压缩</b>："文件"→"选项"→"当前数据库"→勾选<b>"关闭时压缩"</b>，每次关闭时自动压缩。</li>
+            <li><b>压缩 ≠ 还原</b>：压缩是优化文件的过程，还原是借助<b>备份文件</b>恢复到之前状态的过程，两者是独立的过程。</li>
+            <li><b>备份</b>：另存操作备份（"文件"→"另存为"，默认文件名后加当前日期）；也可直接复制粘贴数据库文件备份；恢复时对备份文件重命名即可。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t72">
+        <h4>任务 7.2 数据库的安全设置</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li><b>ACCDE 文件</b>：对数据库打包、编译后生成；其中<b>不能编辑修改窗体、报表或模块</b>，不能切换到设计视图，不能查看 VBA 代码（防止用户修改数据库设计）。生成方法："文件"→"另存为"。</li>
+            <li><b>设置数据库密码</b>：须以<b>"独占"方式</b>打开数据库 → "文件"→"信息"→"用密码进行加密" → 两次输入相同密码 → 确定。取消密码同样以独占方式打开，执行"解密数据库"。</li>
+            <li>密码注意事项：<b>区分大小写</b>；可含字母、数字、空格和符号，<b>最长 15 个字符</b>；忘记密码无法恢复、无法打开数据库。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t73">
+        <h4>任务 7.3 数据的导入与导出</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li>统一入口："外部数据"选项卡（导入并链接 / 导出）。</li>
+            <li><b>导入 Access 数据</b>：把其他 Access 数据库中的表、窗体、查询等对象复制到当前数据库；同名对象自动在名字后加"1"。</li>
+            <li><b>导入 Excel 数据</b>：工作表数据/区域导入新表或已存在的表；有标题行时可导入已存在的表（标题与字段名一一对应）；无标题只能导入新表并添加字段名。</li>
+            <li><b>导入文本文件</b>：格式分<b>固定宽度</b>（空格分隔、各字段同列对齐）和<b>带分隔符</b>（逗号、分号、制表符等）两种；Access 按分隔符自动识别字段。</li>
+            <li><b>导出</b>：可导出为其他 Access 数据库、Excel 文件、文本文件（TXT、CSV）、PDF、XPS 等；选中对象 → "外部数据"→"导出"→按向导操作。</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= 项目8 ================= -->
+  <section class="project" id="p8">
+    <div class="proj-head"><h3>项目 8 · "进销存管理系统"的实现（综合项目）</h3><span class="pct">综合章节</span></div>
+    <div class="proj-body">
+      <div class="zd"><b>重点：</b>了解数据库管理系统的创建流程和方法。<b>难点：</b>掌握数据库设计的基本过程。</div>
+
+      <section class="task open" id="t81">
+        <h4>任务 8.1 "进销存管理系统"的分析与设计</h4>
+        <div class="task-body">
+          <h5 class="kp">知识点：系统的分析与设计</h5>
+          <ul class="klist">
+            <li><b>确定数据库结构</b>：通过企业调研与数据收集分析，确定 8 个表：供货商、客户、商品、入库记录、销售记录、商品类别、管理员、员工。</li>
+            <li><b>创建各种对象的流程</b>：创建表并输入数据 → 编辑表结构和数据 → 创建查询 → 创建报表 → 创建宏并通过宏创建控制面板窗体，完成系统集成。</li>
+            <li><b>功能设计（3 大模块）</b>：
+              <ul>
+                <li>进销存信息<b>管理</b>：商品、供应商、客户、员工、入库/销售记录、商品类别等信息的添加、修改、删除（表或窗体实现）；</li>
+                <li>进销存信息<b>查询</b>：各类基本信息的查询（窗体或查询实现）；</li>
+                <li>进销存信息<b>打印</b>：报表输出。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t82">
+        <h4>任务 8.2 创建"进销存管理"数据库及表</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li>流程：创建"进销存管理"空数据库 → 创建 8 个表（选合适的主键，如产品 ID 用自动编号）→ 创建表间关系。</li>
+            <li>确保表间正确关联并维护数据一致性的关键：建立表间关系时<b>设置外键约束并启用参照完整性</b>。</li>
+            <li>多表设计原则：如"销售记录"表记录客户信息，应建"客户"表并在销售记录表中以<b>客户 ID 作外键</b>，而不是重复存放客户全部信息。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t83">
+        <h4>任务 8.3 创建"进销存管理系统"中的查询</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li>按需创建：单表查询、多表（有表间关系）查询、条件查询。</li>
+            <li>典型查询：商品基本信息查询、商品详细信息查询、商品销售情况查询、<b>低库存商品信息查询</b>（条件如 <code class="k">库存量&lt;100</code>，实现库存预警）。</li>
+            <li>常用技术：统计销售总量用 Sum()/Count()；按编号查询用参数查询；未售出商品用查找不匹配项查询。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t84">
+        <h4>任务 8.4 创建"进销存管理系统"中的窗体</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li>窗体涉及信息的查询、添加、修改、删除；可为单窗体，也可主/子窗体。</li>
+            <li>典型窗体：商品基本信息、员工信息管理、客户基本信息、供货商供货情况、客户购买商品情况窗体。</li>
+            <li>提升输入效率并减少错误：价格输入用<b>组合框</b>（可直接输入也可从列表选择）；显示库存数量等实时数据用<b>文本框</b>（绑定字段、动态更新）。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t85">
+        <h4>任务 8.5 创建"进销存管理系统"中的报表</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li>典型报表：商品基本信息报表、商品及供应商信息报表、进货统计报表、商品及销售情况报表；可为主报表/子报表。</li>
+            <li>分组统计信息显示在<b>组页眉/组页脚</b>（或报表页脚）；按类别分组显示库存用组页眉/组页脚设置；页面底部显示页码和总页数在<b>页面页脚</b>设置。</li>
+            <li>页码表达式：<code class="k">="第"&amp;[Page]&amp;"页，共"&amp;[Pages]&amp;"页"</code>。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="task" id="t86">
+        <h4>任务 8.6 创建"进销存管理系统"主窗体</h4>
+        <div class="task-body">
+          <ul class="klist">
+            <li>对象创建完成后，通过<b>窗体进行系统集成</b>。</li>
+            <li>完成系统全部操作的窗体体系：①"用户登录"窗体；②系统主窗体（导航，显示主要功能模块）；③各种二级窗体；④操作各类窗体的宏；⑤<b>自启动宏（AutoExec）</b>，使系统打开后直接进入登录窗体。</li>
+            <li>打开其他窗口的按钮须设置"事件"属性（如"单击"事件调用宏）。</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="note" style="margin-top:10px;">本页内容依据《精讲精析 · 计算机专业（专业课）》（中职升学复习用书编写组编）课程三「Access 数据库系统应用技术」项目 1—8 的知识梳理部分整理，涵盖各项目"重难点突破"与核心知识点；如需配套"巩固训练/项目小结练习"习题，可告知进一步补充。</div>
+</main>
+</div>
+
+<script>
+// 项目折叠
+document.querySelectorAll('.proj-toggle').forEach(function(t){
+  t.addEventListener('click',function(){
+    var target=document.getElementById(t.dataset.target);
+    var body=target.querySelector('.proj-body');
+    var list=t.nextElementSibling;
+    var open=body.classList.toggle('open');
+    t.classList.toggle('open',open);
+    if(list&&list.classList.contains('task-list'))list.classList.toggle('open',open);
+  });
+});
+// 任务折叠
+document.querySelectorAll('section.task > h4').forEach(function(h){
+  h.addEventListener('click',function(){h.parentElement.classList.toggle('open');});
+});
+// 点击侧边链接自动展开对应内容
+document.querySelectorAll('.toc a').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var el=document.querySelector(a.getAttribute('href'));
+    if(!el)return;
+    var proj=el.closest('section.project');
+    if(proj){
+      proj.querySelector('.proj-body').classList.add('open');
+      proj.querySelector('.proj-head').classList.add('open');
+    }
+    el.classList.add('open');
+  });
+});
+// 默认展开第一个项目
+(function(){
+  var first=document.querySelector('.proj-toggle');
+  if(first)first.click();
+})();
+// 搜索过滤：高亮并展开包含关键词的任务
+document.getElementById('searchBox').addEventListener('input',function(){
+  var kw=this.value.trim().toLowerCase();
+  document.querySelectorAll('section.task').forEach(function(t){
+    var txt=t.textContent.toLowerCase();
+    if(kw&&txt.indexOf(kw)>-1){
+      t.classList.add('open');
+      t.style.outline='2px solid #ffd54d';
+      t.closest('.project').querySelector('.proj-body').classList.add('open');
+    }else{
+      t.style.outline='';
+      if(kw)t.classList.remove('open');
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>班级中控</title>
+        <style>
+            html,body {
+                margin: 0;
+                padding: 0;
+            }
+
+            body { /*主体结构*/
+                background: url(sources/imag/backgrou.png); /*背景图片，位于/source/imag中，名字叫：backgr*/
+                background-size: cover; /*背景图片大小*/
+                background-repeat: no-repeat; /*禁止背景图片重复*/
+                background-position: center center;
+                background-attachment: fixed;
+                min-height: 100vh;
+            }
+/*大框架，这个容器用作主体部分支撑，一般隐藏*/
+            #dakuangjia { /*大框架*/
+                width: 1850px;
+                height: 850px;
+                /*background-color: rgb(52, 212, 218);*/ /*布局透视，需要时启用*/
+                display: flex; /*为大框架div容器启用横向布局*/
+            }
+
+            #dakuangjia .part1 { /*大框架·第一部分*/
+                width: 550px;
+                height: 790px;
+                /*background: yellowgreen;*/
+                margin-top: 50px;
+                margin-left: 50px;
+            }
+
+            #dakuangjia .part1 .biaoti1 { /*大板块标题*/
+                width: auto;
+                height: 100px;
+                /*background-color: aqua;*/
+            }
+
+            #dakuangjia .part1 .biaoti1 p { /*板块标题的文本文字*/
+                color: #ffffff;
+                font-size: 50px;
+                margin: 0; /*内边距设置为0，目的是防止元素跑偏*/
+                padding: 0; /*保险用代码*/
+                padding-top: 12.5px;
+                padding-left: 20px;
+            }
+
+            #dakuangjia .part1 .level1 { /*层级1：板块：语文英语合卷、数学*/
+                width: auto;
+                height: 220px;
+                /*background-color: aquamarine;*/
+                display: flex; /*弹性布局，内部子元素横向并排，作用是用于消灭缝隙*/
+            }
+
+            #dakuangjia .part1 .level1 .yyhj { /*语文英语合卷选项*/
+                width: 200px;
+                height: 200px;
+                background: url(sources/imag/languagessec.png);
+                margin: 0;
+                padding: 0;
+                margin-left: 20px;
+                margin-top: 10px;
+                text-align: center;
+                border-radius: 10px; /*设置边框圆角半径为10px*/
+            }
+
+            #dakuangjia .part1 .level1 .yyhj a { /*语英合卷选项的点击文本*/
+                line-height: 200px;
+                color: #000;
+                font-size: 30px;
+                text-decoration: none;
+            }
+
+            #dakuangjia .part1 .level1 .sx { /*数学选项*/
+                width: 200px;
+                height: 200px;
+                background: url(sources/imag/mathsec.png);
+                margin: 0;
+                padding: 0;
+                margin-left: 20px;
+                margin-top: 10px;
+                text-align: center;
+                border-radius: 10px; /*设置边框圆角半径为10px*/
+            }
+
+            #dakuangjia .part1 .level1 .sx a {
+                line-height: 200px;
+                color: #000;
+                font-size: 30px;
+                text-decoration: none;
+            }
+
+            #dakuangjia .part1 .level3 {
+                width: auto;
+                height: 220px;
+                /*background-color: #2ba6a7;*/
+                display: flex; /*弹性布局，内部子元素横向并排，作用是用于消灭缝隙*/
+            }
+
+            #dakuangjia .part1 .level3 .zyjck { /*专业基础课选项按钮*/
+                width: 200px;
+                height: 200px;
+                background: url(sources/imag/professionalbasic.png);
+                margin: 0;
+                padding: 0;
+                margin-left: 20px;
+                margin-top: 10px;
+                text-align: center;
+                border-radius: 10px; /*设置边框圆角半径为10px*/
+            }
+
+            #dakuangjia .part1 .level3 .zyjck a {
+                line-height: 200px;
+                color: #000;
+                text-decoration: none;
+                font-size: 30px;
+            }
+
+            #dakuangjia .part1 .level3 .zyhxk { /*专业核心课选项按钮*/
+                width: 200px;
+                height: 200px;
+                background: url(sources/imag/professionalcore.png);
+                margin: 0;
+                padding: 0;
+                margin-left: 20px;
+                margin-top: 10px;
+                text-align: center;
+                border-radius: 10px; /*设置边框圆角半径为10px*/
+            }
+
+            #dakuangjia .part1 .level3 .zyhxk a {
+                line-height: 200px;
+                color: #000;
+                text-decoration: none;
+                font-size: 30px;
+            }
+
+            /*第二部分——常用项*/
+            #dakuangjia .part2 { /*大框架·第二部分*/
+                width: 550px;
+                height: 790px;
+                /*background: orange;*/
+                margin-top: 50px;
+                margin-left: 50px;
+            }
+
+            #dakuangjia .part2 .level2 { /*层级2：“典技通职教融课堂”板块*/
+                width: auto;
+                height: 220px;
+                /*background-color: aquamarine;*/
+                /*上面已经注释掉的的background是用于开发用途的启用开关，正式发布的版本关掉即可*/
+                display: flex; /*弹性布局，内部子元素横向并排，作用是用于消灭缝隙*/
+            }
+
+            #dakuangjia .part2 .level2 .djt {
+                width: 425px;
+                height: 200px;
+                background: url(sources/imag/djtedu.png);
+                margin: 0;
+                padding: 0;
+                margin-left: 20px;
+                margin-top: 10px;
+                text-align: center;
+                border-radius: 10px; /*设置边框圆角半径为10px*/
+            }
+
+            #dakuangjia .part2 .level2 .djt a {
+                line-height: 200px;
+                color: #000;
+                text-decoration: none;
+                font-size: 30px;
+            }
+
+            #dakuangjia .part2 .level4 {
+                width: auto;
+                height: 220px;
+                /*background-color: #2ba6a7;*/
+                display: flex; /*弹性布局，内部子元素横向并排，作用是用于消灭缝隙*/
+            }
+
+            #dakuangjia .part2 .level4 .gybj { /*关于班级板块*/
+                width: 425px;
+                height: 200px;
+                background: url(sources/imag/about24jsj4.png);
+                margin: 0;
+                padding: 0;
+                margin-left: 20px;
+                margin-top: 10px;
+                text-align: center;
+                border-radius: 10px; /*设置圆角半径为10px*/
+            }
+
+            #dakuangjia .part2 .level4 .gybj a {
+                line-height: 200px;
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 30px;
+            }
+            /*第二板块的标题*/
+            #dakuangjia .part2 .biaoti2 {
+                width: auto;
+                height: 100px;
+                /*background-color: red;*/
+            }
+            /*第二板块标题的文字参数*/
+            #dakuangjia .part2 .biaoti2 p {
+                color: #ffffff;
+                font-size: 50px;
+                margin: 0;
+                padding: 0; /*保险用代码*/
+                padding-top: 12.5px;
+                padding-left: 20px;
+            }
+
+            /*大框架下第一大部分（考试科目部分）的第五部分（用于课程表展示）*/
+            #dakuangjia .part1 .level5 {
+                width: auto;
+                height: 220px;
+                /*background-color: aquamarine;*/
+                /*上面已经注释掉的background是开发用的用于开启颜色背景以查看界面结构的开关，正式版本发布前关闭即可。*/
+                display: flex; /*弹性布局，内部子元素横向并排，作用是用于消灭缝隙*/
+            }
+            /*按钮的样式*/
+            #dakuangjia .part1 .level5 .kcb {
+                width: 420px;
+                height: 200px;
+                background: url(sources/imag/classchart.png);
+                margin: 0;
+                padding: 0;
+                margin-left: 20px;
+                margin-top: 10px;
+                /*文字放在按钮的中心位置*/
+                text-align: center;
+                border-radius: 10px; /*设置边框圆角半径为10px*/
+            }
+            /*按钮文字的样式*/
+            #dakuangjia .part1 .level5 .kcb a {
+                line-height: 200px;
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 30px;
+            }
+
+            /*大框架下第二大部分的第六部分——超星学习通*/
+            #dakuangjia .part2 .level6 {
+                width: auto;
+                height: 220px;
+                /*background-color: #2ba6a7;*/
+                display: flex; /*弹性布局，内部子元素横向并排，作用是用于消灭缝隙*/
+            }
+            /*按钮本身的样式*/
+            #dakuangjia .part2 .level6 .cxxxt {
+                width: 425px;
+                height: 200px;
+                background: url(sources/imag/xuexitong.png);
+                margin: 0;
+                padding: 0;
+                margin-left: 20px;
+                margin-top: 10px;
+                text-align: center;
+                border-radius: 10px; /*设置圆角半径为10px*/
+            }
+            /*按钮文字的样式*/
+            #dakuangjia .part2 .level6 .cxxxt a {
+                line-height: 200px;
+                color: #000;
+                text-decoration: none;
+                font-size: 30px;
+            }
+
+            /*第三部分——备考锦囊*/
+            #dakuangjia .part3 { /*大框架·第三部分*/
+                width: 550px;
+                height: 790px;
+                /*background: pink;*/
+                margin-top: 50px;
+                margin-left: 50px;
+            }
+            /*板块标题*/
+            #dakuangjia .part3 .biaoti3 {
+                width: auto;
+                height: 100px;
+                /*background-color: red;*/
+            }
+            /*板块标题的文字*/
+            #dakuangjia .part3 .biaoti3 p {
+                color: #ffffff;
+                font-size: 50px;
+                margin: 0;
+                padding: 0; /*保险用代码*/
+                padding-top: 12.5px;
+                padding-left: 20px;
+            }
+
+            /*层级7——“报名指南”按钮*/
+            #dakuangjia .part3 .level7 {
+                width: auto;
+                height: 220px;
+                /*background-color: #2ba6a7;*/
+                display: flex; /*弹性布局，内部子元素横向并排，作用是用于消灭缝隙*/
+            }
+            /*按钮样式*/
+            #dakuangjia .part3 .level7 .bkzn {
+                width: 425px;
+                height: 200px;
+                background: #ffffff;
+                margin: 0;
+                padding: 0;
+                margin-left: 20px;
+                margin-top: 10px;
+                text-align: center;
+                border-radius: 10px; /*设置圆角半径为10px*/
+            }
+            /*按钮链接文字样式*/
+            #dakuangjia .part3 .level7 .bkzn a {
+                line-height: 200px;
+                color: #000;
+                text-decoration: none;
+                font-size: 30px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!--大框架-->
+        <div id="dakuangjia">
+            <!--第一部分——考试科目-->
+            <div class="part1">
+                <div class="biaoti1">
+                    <p>考试科目</p>
+                </div>
+
+                <div class="level1"> <!--层级1：板块：语文英语合卷、数学-->
+                    <div class="yyhj">
+                        <a href="activities/languages.html">语文·英语</a>
+                    </div>
+
+                    <div class="sx">
+                        <a href="activities/math.html">数学</a>
+                    </div>
+                </div>
+
+                <div class="level3">
+                    <div class="zyjck">
+                        <a href="activities/zyjck.html">专业基础课</a>
+                    </div>
+
+                    <div class="zyhxk">
+                        <a href="activities/zyk.html">专业课</a>
+                    </div>
+                </div>
+
+                <div class="level5">
+                    <!--课程表-->
+                    <div class="kcb">
+                        <a href="activities/kechengbiao.html">课程表</a>
+                    </div>
+                </div>
+            </div>
+
+            <!--第二部分——常用项-->
+            <div class="part2">
+                <div class="biaoti2">
+                    <p></p><!--这里的文字空着不用-->
+                </div>
+
+                <div class="level2">
+                    <div class="djt">
+                        <a href="https://hnsgy.dianjitongedu.net/">典技通职教融课堂</a>
+                    </div> <!--“典技通职教融课堂”板块，这里打开的是面向我们学校的“典技通”门户网站（上课时经常使用）-->
+                </div>
+
+                <div class="level4"> <!--层级4：板块：关于班级，这个板块用于展览、描述我们班级的概况-->
+                    <div class="gybj">
+                        <a href="activities/about_class.html">关于24计算机4班</a>
+                    </div>
+                </div>
+
+                <div class="level6"><!--“超星学习通”板块-->
+                    <div class="cxxxt">
+                        <a href="https://passport2.chaoxing.com/login?fid=&newversion=true&refer=https%3A%2F%2Fwww.chaoxing.com%2F">超星学习通</a>
+                    </div>
+                </div>
+            </div>
+
+            <!--第三部分——备考锦囊-->
+            <div class="part3">
+                <!--板块标题-->
+                <div class="biaoti3">
+                    <p>备考锦囊</p>
+                </div>
+
+                <!--层级7——“报名指南”板块-->
+                <div class="level7">
+                    <div class="bkzn">
+                        <a href="https://mp.weixin.qq.com/s/NJ4zQpoTkXBJ4cfW_ItmGg">志愿指南</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

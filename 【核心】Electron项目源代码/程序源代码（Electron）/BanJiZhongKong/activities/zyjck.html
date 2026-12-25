@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>专业基础课</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            #topbar {
+                width: auto;
+                height: 30px;
+                background: #535152;
+            }
+
+            #topbar p {
+                margin: 0;
+                line-height: 30px;
+                margin-left: 5px;
+            }
+
+            #topbar p a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            #headimageoftitle {
+                width: auto;
+                height: 500px;
+                background: url(../sources/imag/headtitleimages/bkg_zyjck.png);
+            }
+
+            #headimageoftitle .titl {
+                margin: auto;
+                line-height: 500px;
+                margin-left: 200px;
+                color: #ffffff;
+                font-size: 50px;
+            }
+            /*结束*/
+            
+            /*主体内容*/
+            #bod {
+                width: auto;
+                height: 535px;
+                margin-top: -30px;
+                /*background-color: rgb(174, 223, 77);*/
+            }
+
+            #bod p {
+                padding-top: 20px;
+                margin-left: 20px;
+                font-size: 30px;
+            }
+
+            /*“计算机组装与维护”按钮*/
+            #bod .jsjzzywh {
+                width: auto;
+                height: 100px;
+                background: #c5556d;
+                border-radius: 5px;
+                box-shadow: 1px 1px;
+            }
+
+            #bod .jsjzzywh p {
+                font-size: 25px;
+            }
+            #bod .jsjzzywh p a {
+                text-decoration: none;
+                color: #ffffff;
+            }
+            /*“重点提要”文字*/
+            #bod .jsjzzywh .zdty {
+                font-size: 16px;
+                margin-top: -45px;
+            }
+            /*“Visual Basic程序设计”按钮*/
+            #bod .vbcxsj {
+                width: auto;
+                height: 100px;
+                background: #58a9be;
+                border-radius: 5px;
+                box-shadow: 1px 1px;
+                margin-top: -15px;
+            }
+
+            #bod .vbcxsj p {
+                font-size: 25px;
+            }
+            #bod .vbcxsj p a {
+                text-decoration: none;
+                color: #ffffff;
+            }
+            /*“重点提要”文字*/
+            #bod .vbcxsj .zdty {
+                font-size: 16px;
+                margin-top: -45px;
+            }
+            /*“对口升学真题”提示文本*/
+            #bod .dksxzt {
+                margin: auto;
+                font-size: 25px;
+                margin-left: 20px;
+            }
+            /*“河南对口升学历年考试真题”按钮*/
+            #bod .dksx_button {
+                width: auto;
+                height: 77.5px;
+                background: #6ccccc;
+                border-radius: 5px;
+                box-shadow: 1px 1px;
+                margin-top: -15px;
+            }
+            #bod .dksx_button p {
+                font-size: 25px;
+            }
+            #bod .dksx_button p a {
+                text-decoration: none;
+                color: #ffffff;
+            }
+            /*分值标示文本*/
+            #bod .shengming {
+                font-size: 20px;
+                margin-top: -10px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!--顶栏，用于控制交互页面返回到主界面-->
+        <div id="topbar">
+            <p><a href="javascript:window.history.back()">返回</a></p>
+        </div>
+
+        <div id="headimageoftitle">
+            <p class="titl">专业基础课</p>
+        </div>
+
+        <!--主体内容-->
+        <div id="bod">
+            <!--指示文本-->
+            <p>按科目排列</p>
+
+            <!--计算机组装与维护-->
+            <div class="jsjzzywh">
+                <p><a href="jsjzzywh_mainmenu.html">计算机组装与维护</a></p>
+                <!--“重点提要”文字-->
+                <p class="zdty">满分120分 重点提要：</p>
+            </div>
+            <!--Visual Basic程序设计-->
+            <div class="vbcxsj">
+                <p><a href="javascript:window.alert('此界面尚待开发，敬请期待！\n因此用户交互界面尚未开发，致使您的软件使用体验不佳，给您带来不便，我们深表歉意！')">Visual Basic 6.0 程序设计</a></p>
+                <!--“重点提要”文字-->
+                <p class="zdty">满分130分 重点提要：</p>
+            </div>
+            <!--“对口升学真题”提示文本-->
+            <p class="dksxzt">对口升学真题</p>
+            <!--“河南对口升学历年考试真题”按钮-->
+            <div class="dksx_button">
+                <p><a href="zhenti_zyjck.html">河南对口升学历年考试真题</a></p>
+            </div>
+            <!--分值标示文本-->
+            <p class="shengming">本版块的总分值为250分。考试时间将于2027年3月20日下午15:00进行，时长2小时。</p>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>数学</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            /*头*/
+            #topbar {
+                width: auto;
+                height: 30px;
+                background: #a1b2ce;
+            }
+
+            #topbar p {
+                margin: 0;
+                line-height: 30px;
+                margin-left: 5px;
+            }
+
+            #topbar p a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            #headimageoftitle {
+                width: auto;
+                height: 500px;
+                background: url(../sources/imag/headtitleimages/mathtitlesec.png);
+                margin: auto;
+                background-size: auto 100%; /*背景图片实现填充；填充方式：上下铺满，左右居中，允许左右有相同的图片*/
+                /*此处代码的作用（代码行34）：背景大小：左右居中，自动调整；上下全部铺满*/
+                background-repeat: repeat-x; /*水平重复：左右填充*/
+                background-position: center center; /*水平+垂直居中*/
+            }
+
+            #headimageoftitle p {
+                margin: auto;
+                line-height: 500px;
+                margin-left: 200px;
+                color: #ffffff;
+                font-size: 50px;
+            }
+            /**/
+
+            /*支架学件苑*/
+            #zjxjy {
+                width: auto;
+                height: 210px;
+            }
+
+            #zjxjy div {
+                width: auto;
+                height: 200px;
+                background: #fff2df;
+                border: 5px solid #f5a65b;
+                border-radius: 20px;
+                margin-top: 10px;
+            }
+            /*支架学件苑的Logo*/
+            #zjxjy div img {
+                width: 150px;
+                margin-top: 55px;
+                margin-left: 55px;
+            }
+            /*文字信息*/
+            /*标题*/
+            #zjxjy div h2 {
+                margin-left: 220px;
+                margin-top: -80px;
+            }
+            /*标题链接文本参数*/
+            #zjxjy div h2 a {
+                text-decoration: none;
+                color: #000;
+            }
+            /*介绍*/
+            #zjxjy div p {
+                margin-left: 220px;
+                margin-top: -10px;
+            }
+
+            /*页面目录*/
+            /*整体框架*/
+            #contents {
+                width: auto;
+                height: 930px;
+                margin-top: -20px;
+                /*background-color: rgb(172, 220, 77);*/
+            }
+
+            /*引导语*/
+            #contents .guide {
+                line-height: 80px;
+                margin-left: 20px;
+            }
+
+            /*课本基础模块上 按钮*/
+            #contents .jcmks {
+                width: auto;
+                height: 120px;
+                background: #74b7e4;
+                margin-top: -17.5px;
+                border-radius: 5px;
+                box-shadow: 3px 3px;
+            }
+            /*链接文字*/
+            #contents .jcmks h2 {
+                padding-top: 20px;
+                margin-left: 20px;
+            }
+            /*链接文字参数*/
+            #contents .jcmks h2 a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+            /*用于展示具体内容细节的文字*/
+            #contents .jcmks p {
+                margin-left: 20px;
+            }
+
+            /*课本基础模块下 按钮*/
+            #contents .jcmkx {
+                width: auto;
+                height: 120px;
+                background: #74b7e4;
+                margin-top: 20px;
+                border-radius: 5px;
+                box-shadow: 3px 3px;
+            }
+            /*链接文字*/
+            #contents .jcmkx h2 {
+                padding-top: 20px;
+                margin-left: 20px;
+            }
+            /*链接文字参数*/
+            #contents .jcmkx h2 a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+            /*用于展示具体内容细节的文字*/
+            #contents .jcmkx p {
+                margin-left: 20px;
+            }
+
+            /*课本拓展模块上 按钮*/
+            #contents .tzmks {
+                width: auto;
+                height: 120px;
+                background: #74b7e4;
+                margin-top: 20px;
+                border-radius: 5px;
+                box-shadow: 3px 3px;
+            }
+            /*链接文字*/
+            #contents .tzmks h2 {
+                padding-top: 20px;
+                margin-left: 20px;
+            }
+            /*链接文字参数*/
+            #contents .tzmks h2 a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+            /*用于展示具体内容细节的文字*/
+            #contents .tzmks p {
+                margin-left: 20px;
+            }
+
+            /*课本拓展模块下 按钮*/
+            #contents .tzmkx {
+                width: auto;
+                height: 120px;
+                background: #74b7e4;
+                margin-top: 20px;
+                border-radius: 5px;
+                box-shadow: 3px 3px;
+            }
+            /*链接文字*/
+            #contents .tzmkx h2 {
+                padding-top: 20px;
+                margin-left: 20px;
+            }
+            /*链接文字参数*/
+            #contents .tzmkx h2 a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+            /*用于展示内容细节的文字*/
+            #contents .tzmkx p {
+                margin-left: 20px;
+            }
+
+            /*对口升学数学知识清单（支架学件苑，需要登录）——按钮*/
+            #contents .zhenti {
+                width: auto;
+                height: 77.5px;
+                background: #85ced5;
+                margin-top: -17.5px;
+                border-radius: 5px;
+                box-shadow: 3px 3px;
+            }
+            /*链接文字*/
+            #contents .zhenti h2 {
+                padding-top: 20px;
+                margin-left: 20px;
+            }
+            /*链接文字参数*/
+            #contents .zhenti h2 a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            /*历年真题板块——按钮*/
+            #contents .lnzt {
+                width: auto;
+                height: 77.5px;
+                background: #27c996bd;
+                margin-top: 20px;
+                border-radius: 5px;
+                box-shadow: 3px 3px;
+            }
+            /*按钮文字样式*/
+            #contents .lnzt h2 {
+                padding-top: 20px;
+                margin-left: 20px;
+            }
+            /*按钮文字链接样式*/
+            #contents .lnzt h2 a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            /*编制说明 文本*/
+            #contents .bianzhishuoming {
+                margin-left: 20px;
+            }
+
+            /*分值标示文本*/
+            #contents .shengming {
+                font-size: 20px;
+                margin-left: 20px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!--顶栏，用于控制交互页面返回到主界面-->
+        <div id="topbar">
+            <p><a href="javascript:window.history.back()">返回</a></p>
+        </div>
+
+        <div id="headimageoftitle">
+            <p>数学</p>
+        </div>
+
+        <div id="zjxjy">
+            <div>
+                <!--支架学件苑Logo-->
+                <img src="../sources/allactivitiesfiles/math/happywlogo/logo.png" alt="">
+                <!--文字信息-->
+                <!--标题-->
+                <h2><a href="http://happyw.cn">支架学件苑</a></h2>
+                <!--介绍-->
+                <p>由学校汪海平老师数学教研组开发的在线数学学习互动平台，大家可以在线学习练习，增强对数学知识的理解。</p>
+            </div>
+        </div>
+
+        <div id="contents">
+            <!--按照课本顺序依次排列——标题-->
+            <h2 class="guide">按照课本顺序依次排列：</h2>
+            <!--基础模块上 按钮-->
+            <div class="jcmks">
+                <h2><a href="javascript:window.alert('此界面尚待开发，敬请期待！\n因此用户交互界面尚未开发，致使您的软件使用体验不佳，给您带来不便，我们深表歉意！')">基础模块 上册</a></h2>
+                <p>考试重点：</p>
+            </div>
+            <!--基础模块下 按钮-->
+            <div class="jcmkx">
+                <h2><a href="javascript:window.alert('此界面尚待开发，敬请期待！\n因此用户交互界面尚未开发，致使您的软件使用体验不佳，给您带来不便，我们深表歉意！')">基础模块 下册</a></h2>
+                <p>考试重点：</p>
+            </div>
+            <!--拓展模块 上册-->
+            <div class="tzmks">
+                <h2><a href="javascript:window.alert('此界面尚待开发，敬请期待！\n因此用户交互界面尚未开发，致使您的软件使用体验不佳，给您带来不便，我们深表歉意！')">拓展模块 上册</a></h2>
+                <p>考试重点：</p>
+            </div>
+            <!--拓展模块 下册-->
+            <div class="tzmkx">
+                <h2><a href="javascript:window.alert('此界面尚待开发，敬请期待！\n因此用户交互界面尚未开发，致使您的软件使用体验不佳，给您带来不便，我们深表歉意！')">拓展模块 下册</a></h2>
+                <p>考试重点：</p>
+            </div>
+            <!--编制说明-->
+            <p class="bianzhishuoming">*此排列上述板块所使用的课本均使用由高等教育出版社出版的教材。</p>
+
+            <!--真题板块——板块标题-->
+            <h2 class="guide">历年真题及备考锦囊：</h2>
+            <!--对口升学数学知识清单（支架学件苑，需要登录）按钮-->
+            <div class="zhenti">
+                <h2><a href="http://happyw.cn/zhenti/">对口升学数学知识清单（支架学件苑，需要登录）</a></h2>
+            </div>
+
+            <div class="lnzt">
+                <h2><a href="zhenti_shuxue.html">河南对口升学历年考试真题</a></h2>
+            </div>
+            <!--分值标示文本-->
+            <p class="shengming">本版块的总分值为100分。考试时间将于2027年3月21日上午09:00进行，时长2小时30分钟。</p>
+        </div>
+    </body>
+</html>

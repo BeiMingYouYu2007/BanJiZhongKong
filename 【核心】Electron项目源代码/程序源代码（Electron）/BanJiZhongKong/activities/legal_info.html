@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>法律信息</title>
+        <style>
+            /*清除内外边距，紧贴容器边缘*/
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            /*顶栏*/
+            #topbar {
+                width: auto;
+                height: 30px;
+                background: #2bcd97;
+            }
+
+            #topbar p {
+                margin: 0;
+                line-height: 30px;
+                margin-left: 5px;
+            }
+
+            #topbar p a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            /*呈现法律信息链接文本*/
+            #legal_information_links {
+                margin-left: 15px;
+            }
+
+            #legal_information_links a {
+                text-decoration: none;
+                color: #1e5fe9;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="topbar">
+            <!--顶栏，用于控制交互页面进行退出这一页面的操作-->
+            <p><a href="javascript:window.history.back()">返回</a></p>
+        </div>
+
+        <p id="legal_information_links"><a href="../sources/files/Licenses/LICENSE.txt">MIT许可协议（MIT License）（英文原版/English Original Edition）</a></p>
+    </body>
+</html>

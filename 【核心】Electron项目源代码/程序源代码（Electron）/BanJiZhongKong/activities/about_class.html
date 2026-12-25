@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>关于24计算机4班</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            #topbar {
+                width: auto;
+                height: 30px;
+                background: #253b2c;
+            }
+
+            #topbar p {
+                margin: 0;
+                line-height: 30px;
+                margin-left: 5px;
+            }
+
+            #topbar p a {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            #headimageoftitle {
+                width: auto;
+                height: 500px;
+                background: #4a866c;
+            }
+
+            #headimageoftitle p {
+                margin: auto;
+                line-height: 500px;
+                margin-left: 200px;
+                color: #ffffff;
+                font-size: 50px;
+            }
+
+            /*主体内容*/
+            #bod {
+                width: auto;
+                height: 300px;
+                /*background-color: yellowgreen;*/
+            }
+
+            /*“我们是24计算机4班！”按钮*/
+            #bod .aboutus {
+                width: auto;
+                height: 100px;
+                background: #7ecae8;
+                border-radius: 5px;
+                box-shadow: 2.5px 2.5px 2.5px;
+            }
+            #bod .aboutus h2 {
+                margin: auto;
+                line-height: 100px;
+                margin-left: 30px;
+            }
+            #bod .aboutus h2 a {
+                text-decoration: none;
+                color: #ffffff;
+            }
+
+            /*“关于本软件”按钮*/
+            #bod .aboutapp {
+                width: auto;
+                height: 100px;
+                background: #165de2;
+                border-radius: 5px;
+                box-shadow: 2.5px 2.5px 2.5px;
+            }
+            #bod .aboutapp h2 {
+                margin: auto;
+                line-height: 100px;
+                margin-left: 30px;
+            }
+            #bod .aboutapp h2 a {
+                text-decoration: none;
+                color: #ffffff;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!--顶栏，用于控制交互页面返回到主界面-->
+        <div id="topbar">
+            <p><a href="javascript:window.history.back()">返回</a></p>
+        </div>
+
+        <div id="headimageoftitle">
+            <p>关于24计算机4班</p>
+        </div>
+
+        <!--主体内容-->
+        <div id="bod">
+            <!--“我们是24计算机4班！”按钮-->
+            <div class="aboutus">
+                <h2><a href="javascript:window.alert('我们是24计算机4班！\n\n河南省工业学校数字创意系（原建筑与艺术系）24计算机4班始建于2024年8月，是一个专注于计算机应用专业的固定专业行政班。班主任为陈新世老师。\n2026年9月13日及10月7日，为集中精力迎战将于2027年3月20日进行的河南省2027年普通高校对口招收中等职业学校毕业生考试（即“对口升学”，又称“职教高考”），学校/系部分两批将24网络班的部分人马相继合并进入了24计算机4班（以下称：本班），原24网络班亦于10月7日随之解散。\n\n班级呼号：四班四班，意气风发；团结进取，永处佳境！\n（原24网络班：精英网络，豪情满天；齐心协力，勇往直前！）')">我们是24计算机4班！</a></h2>
+            </div>
+
+            <!--“关于本软件”按钮-->
+            <div class="aboutapp">
+                <h2><a href="about_app.html">关于本软件——班级中控</a></h2>
+            </div>
+        </div>
+    </body>
+</html>
