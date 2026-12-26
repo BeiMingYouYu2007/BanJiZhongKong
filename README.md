@@ -11,9 +11,9 @@
 
 本项目技术栈如下：
 
-核心框架：Electron
-前端技术：HTML / CSS / JavaScript（W3C 技术栈）
-安装包封装：采用 Inno Setup 封装（仅限Windows操作系统），并已公开安装包脚本。
+·核心框架：Electron
+·前端技术：HTML / CSS / JavaScript（W3C 技术栈）
+·安装包封装：采用 Inno Setup 封装（仅限Windows操作系统），并已公开安装包脚本。
 
 支持平台：
 目前仅提供Windows操作系统（x86_64 架构）版本的下载与安装。
